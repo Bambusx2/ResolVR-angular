@@ -1,34 +1,31 @@
-<section class="other-projects">
-    <div class="container">
-        <h2>Explore More Projects</h2>
-        <div class="projects-grid">
-            <div *ngFor="let project of randomProjects" 
-                 class="project-card" 
-                 [routerLink]="['/our-work', project.route]"
-                 [@fadeInUp]>
-                <!-- Project Card Header -->
-                <div class="card-header">              
-                    <div class="logo-container">
-                        <img [src]="project.logo" 
-                             [alt]="project.client + ' Logo'" 
-                             class="client-logo" />
-                    </div>
-                    <div class="shiny-line"></div>
-                </div>
-
-                <!-- Project Preview -->
-                <div class="preview-container">
-                    <img [src]="project.image" 
-                         [alt]="project.name + ' Preview'" 
-                         class="preview-image" />
-                </div>
-
-                <!-- Project Info -->
-                <div class="project-info">
-                    <h3>{{project.name}}</h3>
-                    <p>{{project.client}}</p>
-                </div>
-            </div>
-        </div>
+<section class="more-work" aria-labelledby="more-work-title">
+  <div class="container">
+    <div class="more-work__head">
+      <h2 id="more-work-title">More work.</h2>
+      <a class="link" routerLink="/our-work">See all case studies</a>
     </div>
+    <ul class="more-work__grid">
+      @for (c of projects; track c.slug) {
+        <li>
+          <a class="work-card" [routerLink]="['/our-work', c.slug]">
+            <div class="work-card__cover" [class.work-card__cover--type]="c.coverKind === 'type'">
+              @if (c.coverKind === 'type') {
+                <app-type-cover [study]="c" [decorative]="true"></app-type-cover>
+              } @else {
+                <img src="{{ c.cover }}" [alt]="c.coverAlt ?? ''" loading="lazy" decoding="async" width="640" height="480">
+              }
+            </div>
+            <div class="work-card__text">
+              <h3>{{ c.cardClient ?? c.client }}</h3>
+              <p class="work-card__title">{{ c.title | sentence }}</p>
+              <p class="work-card__meta">
+                <span>{{ c.industry | sentence }}</span>
+                @if (aiLabel(c); as label) { <span class="work-card__ai">{{ label }}</span> }
+              </p>
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
 </section>

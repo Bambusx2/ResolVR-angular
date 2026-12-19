@@ -1,0 +1,88 @@
+<header class="page-hero">
+  <div class="container">
+    <h1>AI that ships<br><span class="quiet">inside real products.</span></h1>
+    <p class="lead hero-lead">Predictive maintenance, analytics and automation, built into the software you run.</p>
+    <div class="actions">
+      <a class="btn" routerLink="/contact-us">Talk to us about AI</a>
+      <a class="link" routerLink="/our-work/gichev-trejd">Read the Gichev Trejd case</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="ai-proof">
+  <div class="container">
+    <h2 id="ai-proof" class="calm-head">AI in a warehouse system.<br><span class="quiet">Built for Gichev Trejd.</span></h2>
+    <div class="proof">
+      <figure class="frame proof__shot">
+        <img src="assets/projects/gichev-trejd/app/overview.webp" alt="Gichev Trejd warehouse system, the dashboard overview (representative screen)" width="1440" height="901" loading="eager" decoding="async">
+      </figure>
+      <div class="proof__text">
+        <p class="lead">A custom warehouse management system with AI-powered analytics, real-time inventory tracking and automated order processing.</p>
+        <p class="muted">The AI in it: smart analytics, predictive analytics and AI automation.</p>
+        <blockquote class="quote proof__quote">
+          <p><span class="qm">“</span>The implementation of AI-powered analytics and automation has significantly improved our operational efficiency.<span class="qm">”</span></p>
+          <footer><span class="sign">Aco Gichev</span>CTO at Gichev Trejd</footer>
+        </blockquote>
+        <a class="link" routerLink="/our-work/gichev-trejd">Read the case study</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="ai-build">
+  <div class="container">
+    <h2 id="ai-build" class="calm-head">What we build with AI.<br><span class="quiet">Six capabilities, each from real service work.</span></h2>
+    <ul class="rows">
+      @for (c of capabilities; track c.slug) {
+        <li [id]="c.slug">
+          <div class="cap__head">
+            <h3>{{ c.title }}</h3>
+            <p class="muted">{{ c.summary }}</p>
+          </div>
+          <div class="cap__body">
+            <p>{{ c.problem }}</p>
+            <ul class="cap__build" [attr.aria-label]="'What we build: ' + c.title">
+              @for (part of c.build; track part) {
+                <li>{{ part }}</li>
+              }
+            </ul>
+            <p class="cap__links">
+              <a class="link" [routerLink]="c.service.route">{{ c.service.label }}</a>
+              @if (c.proof) {
+                <a class="link" [routerLink]="c.proof.route">{{ c.proof.label }}</a>
+              }
+            </p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ai-how">
+  <div class="container">
+    <div class="how-head">
+      <h2 id="ai-how" class="calm-head">How we deliver AI.<br><span class="quiet">Bring us one workflow.</span></h2>
+      <p class="lead">Tell us which process costs your team the most time, and we will show what AI can do with it.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Start from a real workflow</h3>
+        <p class="muted">A process your team already runs, not a model looking for a problem.</p>
+      </li>
+      <li>
+        <h3>Measure before and after</h3>
+        <p class="muted">We record how the workflow performs today, so the change can be checked against it.</p>
+      </li>
+      <li>
+        <h3>Keep a person in review</h3>
+        <p class="muted">People approve what the system suggests before it acts on anything that matters.</p>
+      </li>
+      <li>
+        <h3>Your data stays yours</h3>
+        <p class="muted">Used only for your system, kept in your cloud if you want, never used to train shared models, and deleted on request when we finish.</p>
+      </li>
+    </ol>
+    <p class="tools muted">We pick the model per problem: hosted language-model APIs, open-source models that run in your own cloud, or classic machine learning for forecasting.</p>
+  </div>
+</section>

@@ -21,14 +21,21 @@ export class ContactUsComponent {
 
   successMessage = '';
   errorMessage = '';
+  /** Shown to the visitor when sending fails (errorMessage is rewritten by validateForm on every check) */
+  sendError = '';
+  sending = false;
+
+  /** Letters in any script, combining marks, spaces, apostrophes, hyphens and periods */
+  readonly namePattern = /^[\p{L}\p{M}\s'’.-]{2,}$/u;
+  readonly nameHint = 'Use letters, spaces, apostrophes, hyphens or periods (at least 2 characters).';
 
   // EmailJS Configurations
   emailjsServiceId = 'service_i3847vi';
   emailjsUserId = 'o7s5iV7spOem9uRin';
 
-  /** ✅ Validate Fields */
+  /** Validate Fields */
   isValidName(): boolean {
-    return /^[a-zA-Z\s]{2,}$/.test(this.formData.name);
+    return this.namePattern.test(this.formData.name.trim());
   }
 
   isValidEmail(): boolean {
@@ -43,19 +50,35 @@ export class ContactUsComponent {
     return !!this.formData.service;
   }
 
+  /** The fields still keeping Send from working, in the order they appear. */
+  missingFields(): string[] {
+    const missing: string[] = [];
+    if (!this.isValidName()) missing.push('your name');
+    if (!this.isValidEmail()) missing.push('a valid email');
+    if (!this.isServiceSelected()) missing.push('a service');
+    if (!this.isValidMessage()) missing.push('a message of 10+ characters');
+    return missing;
+  }
+
+  /** "your name, a service and a message" */
+  missingText(): string {
+    const m = this.missingFields();
+    return m.length > 1 ? m.slice(0, -1).join(', ') + ' and ' + m[m.length - 1] : (m[0] ?? '');
+  }
+
   validateForm(): boolean {
     if (!this.isValidName()) {
-      this.errorMessage = 'Invalid Name: Only letters & spaces (min 2 chars).';
+      this.errorMessage = this.nameHint;
       return false;
     }
 
     if (!this.isValidEmail()) {
-      this.errorMessage = 'Invalid Email: Please enter a valid email address.';
+      this.errorMessage = 'Enter a valid email, like name@example.com.';
       return false;
     }
 
     if (!this.isServiceSelected()) {
-      this.errorMessage = 'Please select a service before submitting.';
+      this.errorMessage = 'Choose the service you are interested in.';
       return false;
     }
 
@@ -71,16 +94,22 @@ export class ContactUsComponent {
   
   async submitForm(form: any) { 
     if (!this.validateForm()) {
+      // Send stays focusable while incomplete: pressing it shows which fields still need attention
+      form?.control?.markAllAsTouched();
+      const first = [
+        ['name', this.isValidName()], ['email', this.isValidEmail()],
+        ['service', this.isServiceSelected()], ['message', this.isValidMessage()]
+      ].find(([, ok]) => !ok)?.[0] as string | undefined;
+      if (first) setTimeout(() => document.getElementById(first)?.focus());
       return;
     }
   
-    if (!this.formData.email) {
-      this.errorMessage = 'Recipient email address is required.';
-      return;
-    }
-  
+    this.sending = true;
+    this.sendError = '';
+    this.successMessage = '';
+
     try {
-      // 1️⃣ Send notification email to ResolVR team
+      // 1. Send notification email to ResolVR team
       await emailjs.send(this.emailjsServiceId, 'template_qc5g1ke', {
         to_email: "contact@resolvr.dev",
         from_name: this.formData.name,
@@ -91,7 +120,7 @@ export class ContactUsComponent {
         message: this.formData.message
       }, this.emailjsUserId);
   
-      // 2️⃣ Send auto-reply to the user
+      // 2. Send auto-reply to the user
       await emailjs.send(this.emailjsServiceId, 'template_wk72a8a', {
         to_email: this.formData.email,
         to_name: this.formData.name,
@@ -102,20 +131,23 @@ export class ContactUsComponent {
       }, this.emailjsUserId);
   
       // console.log('✅ Both Emails Sent Successfully');
-      this.successMessage = '✅ Your message has been sent!';
+      this.successMessage = 'Your message has been sent. We’ll reply by email.';
       this.errorMessage = '';
   
       this.resetForm(form);
   
     } catch (error: unknown) {
-      console.error('❌ Error Sending Email:', error);
-      this.errorMessage = '❌ Failed to send email. Please try again.';
+      console.error('Error Sending Email:', error);
+      this.errorMessage = 'Failed to send email. Please try again.';
+      this.sendError = this.errorMessage;
       this.successMessage = '';
+    } finally {
+      this.sending = false;
     }
   }
   
   
-  /** ✅ Reset Form */
+  /** Reset Form */
   resetForm(form: any) {
     // console.log('Resetting Form...');
     

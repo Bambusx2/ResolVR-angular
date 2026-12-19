@@ -1,215 +1,59 @@
-/* 🔥 Our Work Section */
-.our-work-section {
-    padding: 80px 40px;
-    background: linear-gradient(135deg, #0d1b34, #1c3253);
-    color: white;
-    text-align: center;
+.work { padding-top: var(--space-2xl); }
+
+/* Filters: plain words, the chosen one underlined in teal */
+.filter { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-xl); margin-bottom: var(--space-2xl); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.filter__tab { position: relative; min-height: 44px; min-width: 44px; padding: var(--space-xs) 0; font: 600 var(--text-md)/1.4 var(--font-body); color: var(--color-muted); transition: color var(--dur-short) var(--ease-out); }
+.filter__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--space-md) - 1px); height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
+.filter__tab:hover { color: var(--color-ink); }
+.filter__tab[aria-pressed="true"] { color: var(--color-ink); }
+.filter__tab[aria-pressed="true"]::after { transform: scaleX(1); }
+.filter__tab:active { opacity: 0.8; }
+.filter__tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
+.filter__count { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Cases: one panel per screenshot, the words beneath it, no frames inside frames */
+.work__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); }
+.work__grid > li { display: grid; }
+/* The lead case: 2 of 3 columns with the next case beside it at equal height, or full width, chosen so rows fill */
+[data-lead="2"] > .work__lead { grid-column: span 2; }
+[data-lead="3"] > .work__lead { grid-column: 1 / -1; }
+[data-lead="2"] > .work__lead + li .work-card { grid-template-rows: minmax(0, 1fr) auto; }
+[data-lead="2"] > .work__lead + li .work-card__cover { aspect-ratio: auto; min-height: 0; }
+.work-card { display: grid; gap: var(--space-lg); align-content: start; color: var(--color-ink); text-decoration: none; }
+.work-card__cover { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; transition: background-color var(--dur-long) var(--ease-out); }
+[data-lead="2"] > .work__lead .work-card__cover { aspect-ratio: 16 / 9.4; }
+[data-lead="3"] > .work__lead .work-card__cover { aspect-ratio: 21 / 8; }
+.work-card__cover img { width: 100%; height: 100%; object-fit: contain; transition: transform 900ms var(--ease-out); }
+/* every screenshot enters its panel from the top-left corner and fills it: one treatment for wide and tall screens */
+.work-card__cover:not(.work-card__cover--type) { --inset: var(--space-xl); position: relative; padding: 0; }
+.work-card__cover:not(.work-card__cover--type) img { position: absolute; top: var(--inset); left: var(--inset); width: calc(100% - var(--inset)); height: calc(100% - var(--inset)); object-fit: cover; object-position: left top; border-top-left-radius: 12px; }
+.work-card:hover .work-card__cover { background: var(--color-paper-3); }
+.work-card__cover--type { place-items: stretch; padding: var(--space-xl); }
+.work-card:hover .work-card__cover img { transform: translateY(-6px); }
+.work-card__text { display: grid; gap: var(--space-2xs); }
+.work-card h3 { font-size: var(--text-xl); letter-spacing: -0.02em; transition: color var(--dur-short) var(--ease-out); }
+.work-card:hover h3 { color: var(--color-accent-text); }
+.work-card__title { color: var(--color-ink-2); }
+.work-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.work-card__ai { color: var(--color-purple); }
+.work-card:active { opacity: 0.9; }
+.work-card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: var(--radius-card); }
+
+@media (max-width: 60rem) {
+  /* two columns: every case one cell, all the same shape */
+  .work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+  .work__grid[data-lead] > .work__lead { grid-column: auto; }
+  .work__grid[data-lead] > li .work-card__cover { aspect-ratio: 4 / 3; }
+  .work__grid[data-lead] > li .work-card { grid-template-rows: none; }
+}
+@media (max-width: 40rem) {
+  .work__grid { grid-template-columns: minmax(0, 1fr); }
+  .filter { gap: var(--space-xs) var(--space-lg); }
+  .filter__count { margin-left: 0; width: 100%; }
+  .work-card__cover { padding: var(--space-md); }
+  .work-card__cover:not(.work-card__cover--type) { --inset: var(--space-md); padding: 0; }
 }
 
-/* Header */
-.our-work-header {
-    margin-bottom: 50px;
-}
-
-.our-work-header h1 {
-    font-size: 3.5rem;
-    font-weight: 800;
-    color: #11c4b9;
-    margin-bottom: 20px;
-    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-.our-work-header p {
-    font-size: 1.3rem;
-    color: #b4b4b4;
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
-/* 🔥 Work Grid */
-.our-work-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    justify-content: center;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* 🔥 Work Cards - Compact & Responsive */
-.work-card {
-    background: linear-gradient(135deg, #11243b, #1c3253);
-    border-radius: 20px;
-    overflow: hidden;
-    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 550px;
-    width: 100%;
-    max-width: 95%;
-    position: relative;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-}
-
-/* 🔥 Work Card Hover Effect - Slight Lift */
-.work-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 35px rgba(17, 196, 185, 0.4);
-    border-color: rgba(17, 196, 185, 0.4);
-}
-
-/* 🔥 Work Image Zoom on Hover */
-.work-image-container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    overflow: hidden;
-    position: relative;
-}
-
-/* Image Zoom Effect */
-.work-image {
-    max-width: 85%;
-    max-height: 100%;
-    border-radius: 5px;
-    object-fit: contain;
-    transition: transform 0.4s ease-out;
-}
-
-/* Zoom on Hover */
-.work-card:hover .work-image {
-    transform: scale(1.08);
-}
-
-/* 🔥 Work Card Header (Logo & Shiny Line) */
-.work-card-header {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    padding-top: 15px;
-    padding-bottom: 8px;
-}
-
-/* 🔥 Shiny Line */
-.shiny-line {
-    width: 85%;
-    height: 4px;
-    background: linear-gradient(90deg, rgba(17, 196, 185, 0) 0%, 
-                                       rgba(17, 196, 185, 0.9) 50%, 
-                                       rgba(17, 196, 185, 0) 100%);
-    position: relative;
-    margin-top: 10px;
-    box-shadow: 0px 0px 16px rgba(17, 196, 185, 0.7);
-    opacity: 0.95;
-    clip-path: polygon(0% 50%, 5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%);
-    border-radius: 0;
-}
-
-/* 🔥 Soft glow effect around the line */
-.shiny-line::after {
-    content: "";
-    position: absolute;
-    width: 120%;
-    height: 200%;
-    top: 50%;
-    left: -10%;
-    background: radial-gradient(circle, rgba(17, 196, 185, 0.3) 0%, 
-                                            rgba(17, 196, 185, 0) 80%);
-    transform: translateY(-50%);
-    filter: blur(14px);
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-/* 🔥 Logo Container */
-.client-logo-container {
-    position: relative;
-    /* background: rgba(0, 0, 0, 0.9); */
-    padding: 10px;
-    border-radius: 10px;
-    /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); */
-    width: 200px;
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* 🔥 Logo Size */
-.client-logo {
-    width: 100%;
-    height: auto;
-    max-height: 55px;
-    object-fit: contain;
-}
-
-/* 🔥 Work Card Info */
-.work-card-info {
-    padding: 15px;
-    text-align: center;
-    background: rgba(0, 0, 0, 0.5);
-    width: 100%;
-    height: 25%;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* 🔥 Title Hover Effect */
-.work-card-info h2 {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #11c4b9;
-    margin-bottom: 4px;
-    transition: color 0.3s ease-out;
-}
-
-.work-card:hover .work-card-info h2 {
-    color: #16f0e8;
-}
-
-/* 🔥 Client Name */
-.work-card-info p {
-    font-size: 1.1rem;
-    color: #c4c4c4;
-}
-
-/* 🔥 Mobile Optimization */
-@media (max-width: 768px) {
-    .our-work-content {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .our-work-header h1 {
-        font-size: 2.8rem;
-    }
-
-    .our-work-header p {
-        font-size: 1.1rem;
-    }
-
-    .work-card {
-        height: 600px; /* Slightly taller on mobile */
-    }
-
-    .work-image {
-        height: 100%;
-    }
-
-    .client-logo-container {
-        width: 90px;
-        height: 90px;
-    }
-
-    .client-logo {
-        width: 75px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .work-card__cover img, .filter__tab::after { transition: none; }
 }

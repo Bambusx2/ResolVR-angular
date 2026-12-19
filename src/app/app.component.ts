@@ -1,42 +1,80 @@
 import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
+import { DOCUMENT } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from "./core/header/header.component";
 import { FooterComponent } from "./core/footer/footer.component";
-import { ParticlesComponent } from './shared/particles/particles/particles.component';
 import { PerformanceService } from './core/services/performance.service';
-import { filter } from 'rxjs/operators';
+import { FxService } from './core/services/fx.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, FooterComponent, HeaderComponent, ParticlesComponent],
+  imports: [CommonModule, RouterOutlet, FooterComponent, HeaderComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
   title = 'resolvr';
   isScrolled = false;
+  /** The home hero draws its own field; every other page gets one behind its banner. */
+  isHome = true;
 
   constructor(
     private router: Router, 
     private performanceService: PerformanceService,
+    private fx: FxService,
+    private route: ActivatedRoute,
+    private meta: Meta,
+    @Inject(DOCUMENT) private doc: Document,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      if (isPlatformBrowser(this.platformId)) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The router restores scroll position and follows #fragments (app.config.ts).
+    this.router.events.subscribe(e => {
+      if (e instanceof NavigationEnd) {
+        const path = e.urlAfterRedirects.split(/[?#]/)[0];
+        this.isHome = path === '/' || path === '/home';
+        this.applyPageMeta(this.isHome ? '/' : path);
       }
     });
+  }
+
+  /** Every page gets its own canonical URL; pages without their own meta code take the description from their route. */
+  private applyPageMeta(path: string): void {
+    const url = 'https://resolvr.dev' + path;
+    let link = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.doc.createElement('link');
+      link.rel = 'canonical';
+      this.doc.head.appendChild(link);
+    }
+    link.href = url;
+    this.meta.updateTag({ property: 'og:url', content: url });
+    this.meta.updateTag({ property: 'twitter:url', content: url });
+
+    let r = this.route;
+    while (r.firstChild) r = r.firstChild;
+    const description = r.snapshot.data['description'] as string | undefined;
+    if (description) {
+      // the route title is applied by the router just before this runs
+      queueMicrotask(() => {
+        const title = this.doc.title;
+        this.meta.updateTag({ name: 'description', content: description });
+        this.meta.updateTag({ property: 'og:description', content: description });
+        this.meta.updateTag({ property: 'twitter:description', content: description });
+        this.meta.updateTag({ property: 'og:title', content: title });
+        this.meta.updateTag({ property: 'twitter:title', content: title });
+      });
+    }
   }
 
   ngOnInit(): void {
     // Apply performance optimizations
     if (isPlatformBrowser(this.platformId)) {
       this.performanceService.applyGlobalPerformanceOptimizations();
+      this.fx.start();
       
       // Add intersection observer for lazy loading elements
       this.setupIntersectionObserver();
@@ -52,7 +90,9 @@ export class AppComponent implements OnInit {
 
   scrollToTop() {
     if (isPlatformBrowser(this.platformId)) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      document.getElementById('main')?.focus({ preventScroll: true });
     }
   }
   
@@ -102,11 +142,6 @@ export class AppComponent implements OnInit {
               img.style.height = 'auto';
               
               // Add fade in effect with a slight delay to ensure smooth transition
-              img.style.opacity = '0';
-              setTimeout(() => {
-                img.style.transition = 'opacity 0.3s ease-in';
-                img.style.opacity = '1';
-              }, 30);
               
               // Handle any dataset attributes needed for accessibility
               if (img.dataset['lazyAlt']) {
@@ -149,7 +184,7 @@ export class AppComponent implements OnInit {
       // Don't force dimensions - let images maintain their natural aspect ratio
       if (el instanceof HTMLImageElement) {
         // Only add a subtle loading indicator
-        el.style.backgroundColor = '#f0f0f0';
+        el.style.backgroundColor = 'var(--color-paper-2)';
         
         // Set width and height styles explicitly to auto to preserve aspect ratio
         el.style.width = '100%';

@@ -1,8 +1,23 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { TestimonialsComponent } from '../../shared/testimonials/testimonials/testimonials.component';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
+import { CASE_STUDIES } from '../../data/case-studies';
+import { CAPABILITIES } from '../../data/ai-capabilities';
+import { CaseStudy } from '../../data/models';
+import { LogoNetworkComponent, NetworkLogo } from '../../shared/logo-network/logo-network.component';
+import { SentenceCasePipe } from '../case-study/sentence-case.pipe';
+import { EngagementPathComponent } from './engagement-path.component';
+
+interface Result {
+  value: string;
+  label: string;
+  client: string;
+  slug: string;
+  /** Bar width, from the percentage itself. */
+}
 
 interface TechStack {
   title: string;
@@ -21,9 +36,47 @@ interface Partner {
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
   standalone: true,
-  imports: [TestimonialsComponent, CommonModule]
+  imports: [TestimonialsComponent, CommonModule, RouterModule, LogoNetworkComponent, SentenceCasePipe, EngagementPathComponent]
 })
-export class HomeComponent implements AfterViewInit, OnInit {
+export class HomeComponent implements OnInit {
+
+  /** Owner's figures, as stated on the old home page. */
+  stats = [
+    { value: '10+', label: 'Years of experience, every engineer' },
+    { value: '50+', label: 'Successful projects' },
+    { value: '20+', label: 'Global clients' }
+  ];
+
+  /** Results quoted from the case studies themselves. */
+  results: Result[] = [];
+
+
+  capabilities = CAPABILITIES.slice(0, 4);
+  aiCase = CASE_STUDIES.find((c) => c.slug === 'gichev-trejd');
+
+  services = [
+    { title: 'Team augmentation', line: 'Senior engineers in your stand-ups within days, working your hours.', route: '/services/team-augmentation' },
+    { title: 'Product development', line: 'From MVP to a full system for your operations, like Gichev Trejd’s warehouse system.', route: '/services/product-development' },
+    { title: 'AI solutions', line: 'Forecasting, analytics and automation inside the software you already run.', route: '/services/ai-solutions' },
+    { title: 'Product improvement', line: 'Faster, clearer, safer software you already have, starting with an audit.', route: '/services/product-improvement' },
+    { title: 'Smart IoT solutions', line: 'Connected devices and the dashboards that run them, like Hotel Park’s rooms.', route: '/services/smart-iot-solutions' }
+  ];
+
+  /** The offer in three facts, under the hero. */
+  promises = [
+    { value: '10+ years', label: 'Of experience behind every project we lead.' },
+    { value: 'Your hours', label: 'We overlap with your working day, and pick up urgent issues any time.' },
+    { value: 'Started in days', label: 'From the first call to engineers in your stand-ups.' },
+    { value: 'No lock-in', label: 'Grow or shrink the team as the project changes. NDA before the first detailed call.' }
+  ];
+
+  steps = [
+    { title: 'Define your needs', line: 'We agree the scope, the skills and how success is measured.' },
+    { title: 'Match the team', line: 'Pre-vetted engineers matched to your stack, working your hours in any time zone.' },
+    { title: 'Onboard in days', line: 'The team works inside your tools and rituals from week one.' },
+    { title: 'Scale as you go', line: 'Grow or shrink the team as the project changes, without long-term lock-in.' }
+  ];
+
   techStack: TechStack[] = [
     { title: 'Alpine.js', iconPath: 'assets/techonologies/alpinedotjs.svg' },
     { title: 'Angular', iconPath: 'assets/techonologies/angular.svg' },
@@ -60,6 +113,16 @@ export class HomeComponent implements AfterViewInit, OnInit {
     { title: 'WordPress', iconPath: 'assets/techonologies/wordpress.svg' },
   ];
 
+  /** The tools a buyer judges seniority by; design and markup basics (Canva, CSS, HTML5) stay off the band. */
+  serious: TechStack[] = [];
+
+  /** Client marks for the hero network, inked white. City Gym sits on a solid navy square and the piano school on a dark badge; both have that background removed first. */
+  get networkLogos(): NetworkLogo[] {
+    const knock: Record<string, NetworkLogo['knockout']> = { 'City Gym': 'corner', 'BIG Piano School': 'dark', 'Gichev Trejd': 'light', 'Enbravia': 'light' };
+    return this.partners.map(p => ({ src: p.logo, name: p.name, knockout: knock[p.name] }));
+  }
+  get clientNames(): string { return this.partners.map(p => p.name).join(', '); }
+
   partners: Partner[] = [
     {
       name: 'Iskratel',
@@ -74,10 +137,32 @@ export class HomeComponent implements AfterViewInit, OnInit {
       website: 'https://www.kontron.com'
     },
     {
+      name: 'Porsche Informatik',
+      logo: 'assets/logos/porsche-informatik.svg',
+      alt: 'Porsche Informatik - IT for Porsche Holding',
+      website: 'https://www.porscheinformatik.com'
+    },
+    {
+      name: 'Crealogix',
+      logo: 'assets/logos/crealogix.svg',
+      alt: 'Crealogix - Digital Banking Software',
+      website: 'https://www.crealogix.com'
+    },
+    {
       name: 'Gazprom',
       logo: 'assets/logos/gazprom.webp',
       alt: 'Gazprom - Global Energy Company',
       website: 'https://www.gazprom.com'
+    },
+    {
+      name: 'Gichev Trejd',
+      logo: 'assets/logos/gichevTrejd.webp',
+      alt: 'Gichev Trejd - Wholesale and Distribution'
+    },
+    {
+      name: 'Enbravia',
+      logo: 'assets/logos/enbravia.webp',
+      alt: 'Enbravia'
     },
     {
       name: 'Hotel Park',
@@ -128,9 +213,9 @@ export class HomeComponent implements AfterViewInit, OnInit {
       website: 'https://www.unicef.org'
     },
     {
-      name: 'RimaTerm',
+      name: 'Rima-Term',
       logo: 'assets/logos/rimaTerm2.webp',
-      alt: 'RimaTerm - Healthy food and Oil Industry',
+      alt: 'Rima-Term - Healthy food and Oil Industry',
       website: 'https://www.rimaterm.mk'
     },
     {
@@ -142,7 +227,7 @@ export class HomeComponent implements AfterViewInit, OnInit {
     {
       name: 'City Gym',
       logo: 'assets/logos/cityGym.webp',
-      alt: 'City Gym - Fitness Center',
+      alt: 'CityGym - Fitness Center',
       website: 'https://www.citygym.com'
     }
   ];
@@ -153,11 +238,13 @@ export class HomeComponent implements AfterViewInit, OnInit {
   ) {}
 
   ngOnInit() {
+    this.serious = this.techStack.filter(t => !['Canva', 'CSS', 'HTML5'].includes(t.title));
+    this.results = this.pickResults();
+
     this.seoService.updateMetaTags({
-      title: 'ResolVR - Elite Tech Talent & Scalable Solutions for IT Success',
-      description: 'ResolVR provides elite tech talent and scalable software solutions for businesses, specializing in product development, team augmentation, and IoT solutions.',
-      keywords: 'tech talent, IT solutions, software development, offshore IT, product development, team augmentation, IoT solutions',
-      image: 'https://resolvr.dev/assets/resolvr-logo.webp'
+      title: 'ResolVR | Software built to last, by a team that stays',
+      description: 'Senior engineers, each with 10+ years of experience, building custom software, AI solutions and dedicated teams for companies in Europe and the US.',
+      image: 'https://resolvr.dev/assets/og-image.png'
     });
 
     // Add JSON-LD structured data for better rich snippets
@@ -166,15 +253,29 @@ export class HomeComponent implements AfterViewInit, OnInit {
     }
   }
 
-  ngAfterViewInit() {
-    // Implementation for partner carousel initialization
+  /** One headline result from each of the three cases that measured one. */
+  private pickResults(): Result[] {
+    const picks: [string, RegExp][] = [
+      ['gichev-trejd', /stockout/i],
+      ['rimaterm', /error/i],
+      ['hotel-park', /energy/i]
+    ];
+    return picks.flatMap(([slug, pattern]) => {
+      const study = CASE_STUDIES.find((c) => c.slug === slug);
+      const metric = study?.metrics.find((m) => pattern.test(m.label));
+      return study && metric ? [{ value: metric.value, label: metric.label, client: study.client, slug }] : [];
+    });
   }
 
   /**
-   * Adds JSON-LD structured data to the document head
+   * Adds JSON-LD structured data to the document head, once
    */
   private addStructuredData() {
+    if (document.getElementById('org-jsonld')) {
+      return;
+    }
     const script = document.createElement('script');
+    script.id = 'org-jsonld';
     script.type = 'application/ld+json';
     
     // Structured data for organization
@@ -184,12 +285,8 @@ export class HomeComponent implements AfterViewInit, OnInit {
       'name': 'ResolVR',
       'url': 'https://resolvr.dev',
       'logo': 'https://resolvr.dev/assets/resolvr-logo.webp',
-      'description': 'Elite tech talent & scalable software solutions for businesses.',
-      'sameAs': [
-        'https://www.linkedin.com/company/resolvr',
-        'https://twitter.com/resolvr',
-        'https://facebook.com/resolvr'
-      ],
+      'description': 'Custom software, AI solutions and dedicated teams for companies in Europe and the US.',
+      'email': 'contact@resolvr.dev',
       'address': {
         '@type': 'PostalAddress',
         'addressLocality': 'Stip',

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 interface CareerPosition {
   title: string;
-  icon: string;
   description: string;
   requirements: string[];
 }
@@ -11,92 +11,80 @@ interface CareerPosition {
 @Component({
   selector: 'app-careers',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './careers.component.html',
   styleUrl: './careers.component.css'
 })
 export class CareersComponent {
-  // Add animation state tracking
-  hoveredIndex: number = -1;
-
+  /** Every engineer at ResolVR has 10+ years of experience, so every role is senior. Skills are the ones each role always listed. */
   careers: CareerPosition[] = [
     {
-      title: 'Frontend Developer',
-      icon: 'fas fa-code',
-      description: 'Build and maintain stunning user interfaces using Angular, React, and modern frontend frameworks.',
+      title: 'Senior frontend developer',
+      description: 'Build and maintain the interfaces of client products in Angular and React.',
       requirements: [
-        'Proficiency in Angular and React',
-        'Understanding of HTML, CSS, and JavaScript',
-        'Experience with responsive design'
+        'Angular and React in production',
+        'HTML, CSS and JavaScript',
+        'Responsive layouts'
       ]
     },
     {
-      title: 'Backend Developer',
-      icon: 'fas fa-server',
-      description: 'Develop robust APIs and server-side logic using Java, Spring Boot, and modern backend technologies.',
+      title: 'Senior backend developer',
+      description: 'Design and build the APIs and server-side logic behind client products, in Java and Spring Boot.',
       requirements: [
-        'Experience in Java and Spring Boot',
-        'Knowledge of REST APIs and databases',
-        'Problem-solving mindset'
+        'Java and Spring Boot',
+        'REST APIs and databases'
       ]
     },
     {
-      title: 'Project Manager',
-      icon: 'fas fa-users',
-      description: 'Lead teams, manage projects, and ensure timely delivery with excellence.',
+      title: 'Senior project manager',
+      description: 'Lead client projects from scope to delivery, and keep them on schedule.',
       requirements: [
-        'Strong leadership and communication skills',
-        'Experience in Agile methodologies',
-        'Ability to manage multiple projects'
+        'Leading teams and communicating clearly',
+        'Agile delivery',
+        'Several projects at once'
       ]
     },
     {
-      title: 'QA Engineer',
-      icon: 'fas fa-bug',
-      description: 'Ensure software quality through testing and debugging in an Agile environment.',
+      title: 'Senior QA engineer',
+      description: 'Own testing on client projects, manual and automated, inside an Agile team.',
       requirements: [
-        'Experience in manual and automated testing',
-        'Knowledge of QA tools and processes',
-        'Attention to detail'
+        'Manual and automated testing',
+        'QA tools and processes'
       ]
     },
     {
-      title: 'UI/UX Designer',
-      icon: 'fas fa-pencil-alt',
-      description: 'Create intuitive and visually appealing designs for a seamless user experience.',
+      title: 'Senior UI/UX designer',
+      description: 'Design the products we build, from wireframes to working prototypes.',
       requirements: [
-        'Proficiency in Figma, Sketch, or Adobe XD',
-        'Understanding of user-centric design principles',
-        'Experience with wireframing and prototyping'
+        'Figma, Sketch or Adobe XD',
+        'User-centred design',
+        'Wireframing and prototyping'
       ]
     },
     {
-      title: 'DevOps Engineer',
-      icon: 'fas fa-tools',
-      description: 'Build and maintain CI/CD pipelines and ensure high system reliability and scalability.',
+      title: 'Senior DevOps engineer',
+      description: 'Build and run the CI/CD pipelines and infrastructure client systems ship on.',
       requirements: [
-        'Experience with Docker and Kubernetes',
-        'Knowledge of cloud platforms like AWS, Azure, or GCP',
-        'Problem-solving mindset'
+        'Docker and Kubernetes',
+        'AWS, Azure or GCP'
       ]
     },
     {
-      title: 'WordPress Developer',
-      icon: 'fab fa-wordpress',
-      description: 'Build and maintain modern, high-performance websites using WordPress and related technologies.',
+      title: 'Senior WordPress developer',
+      description: 'Build and maintain fast WordPress sites, with custom themes and plugins in PHP.',
       requirements: [
-        'Proficiency in WordPress theme and plugin development',
-        'Experience with PHP, HTML, CSS, and JavaScript',
-        'Understanding of SEO best practices'
+        'WordPress theme and plugin development',
+        'PHP, HTML, CSS and JavaScript',
+        'SEO best practices'
       ]
     }
   ];
 
-  setHoveredCard(index: number) {
-    this.hoveredIndex = index;
-  }
+  readonly email = 'contact@resolvr.dev';
 
-  clearHoveredCard() {
-    this.hoveredIndex = -1;
+  /** mailto link for an application, optionally naming the role in the subject */
+  applyHref(role?: string): string {
+    const subject = role ? 'Application: ' + role : 'Application';
+    return 'mailto:' + this.email + '?subject=' + encodeURIComponent(subject);
   }
 }

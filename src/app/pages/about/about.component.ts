@@ -1,47 +1,27 @@
-import { Component, OnInit, ElementRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AboutTimelineComponent } from './about-timeline.component';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, AboutTimelineComponent],
   templateUrl: './about.component.html',
   styleUrl: './about.component.css'
 })
-export class AboutComponent implements OnInit {
-  stats = [
-    { icon: 'fa-rocket', title: 'Innovation That Drives Results', description: 'Leading-edge solutions with measurable business impact.' },
-    { icon: 'fa-chart-simple', title: 'AI-Powered Scalability', description: 'Future-proof technology designed for sustainable growth.' },
-    { icon: 'fa-globe', title: 'Global Expertise', description: 'Delivering proven success across diverse industries.' },
-    { icon: 'fa-lock', title: 'Enterprise-Grade Security', description: 'Robust compliance, security, and risk mitigation.' }
+export class AboutComponent {
+  values = [
+    { title: 'We work your hours', description: 'Europe, the US or Asia: we overlap with your working day, and pick up urgent issues any time.' },
+    { title: 'Onboarding in days', description: 'Engineers start on your project in days, not weeks or months.' },
+    { title: 'Senior only', description: 'Every engineer on the team has 10+ years of experience.' },
+    { title: 'No lock-in', description: 'Grow or shrink the team as the project changes.' },
+    { title: 'Security and compliance', description: 'NDA before the first detailed call; GDPR, with a data processing agreement on request.' }
   ];
 
-  constructor(private el: ElementRef) {}
-
-  ngOnInit() {
-    this.initIntersectionObserver();
-  }
-
-  private initIntersectionObserver() {
-    const options = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-in');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, options);
-
-    // Observe all animated elements
-    const elements = this.el.nativeElement.querySelectorAll(
-      '.feature-card, .stat-card, .quote-card, .about-image, .about-content, .extra-content, .extra-image'
-    );
-    elements.forEach((el: Element) => observer.observe(el));
-  }
+  stats = [
+    { value: '10+', label: 'Years of experience, every engineer' },
+    { value: '50+', label: 'Successful projects' },
+    { value: '20+', label: 'Global clients' },
+    { value: '15+', label: 'Industries served' }
+  ];
 }

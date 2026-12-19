@@ -1,71 +1,65 @@
-<footer class="footer" role="contentinfo" itemscope itemtype="http://schema.org/WPFooter">
-    <div class="footer-container">
-        <!-- Brand Section -->
-        <div class="footer-left">
-            <h3 itemprop="name">ResolVR</h3>
-            <p itemprop="description">
-                Empowering businesses with innovative software solutions. 
-                Specializing in AI-driven development, cloud architecture, 
-                and enterprise-grade applications since 2023.
+<footer class="footer section--night" itemscope itemtype="https://schema.org/Organization">
+  <div class="container">
+    <div class="footer__top" [class.footer__top--solo]="onContact()">
+      @if (!onContact()) {
+      <div class="footer__close">
+        <h2>Have something to build?</h2>
+        <p class="lead">Tell us what you are working on. We reply from contact&#64;resolvr.dev.</p>
+        <div class="actions">
+          <a routerLink="/contact-us" class="btn">Start a project</a>
+          <a href="mailto:contact@resolvr.dev" class="link" itemprop="email">contact&#64;resolvr.dev</a>
+        </div>
+      </div>
+
+      }
+
+      <nav class="footer__links" aria-label="Footer">
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a routerLink="/services/ai-solutions">AI solutions</a></li>
+            <li><a routerLink="/services/product-development">Product development</a></li>
+            <li><a routerLink="/services/team-augmentation">Team augmentation</a></li>
+            <li><a routerLink="/services/product-improvement">Product improvement</a></li>
+            <li><a routerLink="/services/smart-iot-solutions">Smart IoT solutions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a routerLink="/our-work">Work</a></li>
+            <li><a routerLink="/about">About</a></li>
+            <li><a routerLink="/careers">Careers</a></li>
+            <li><a routerLink="/contact-us">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Addresses</h3>
+          <address>
+            <p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+              <span class="muted">Headquarters</span><br>
+              <span itemprop="streetAddress">Sremski Front 26/V</span><br>
+              <span itemprop="addressLocality">Štip</span>, <span itemprop="addressCountry">Macedonia</span>
             </p>
-            <div class="social-icons" itemscope itemtype="http://schema.org/Organization">
-                <a href="https://linkedin.com/company/resolvr" target="_blank" rel="noopener" 
-                   aria-label="Follow us on LinkedIn" itemprop="sameAs">
-                    <i class="fab fa-linkedin" aria-hidden="true"></i>
-                </a>
-                <a href="https://instagram.com/resolvr.dev" target="_blank" rel="noopener" 
-                   aria-label="Follow us on Instagram" itemprop="sameAs">
-                    <i class="fab fa-instagram" aria-hidden="true"></i>
-                </a>
-                <a href="https://facebook.com/resolvr.dev" target="_blank" rel="noopener" 
-                   aria-label="Follow us on Facebook" itemprop="sameAs">
-                    <i class="fab fa-facebook" aria-hidden="true"></i>
-                </a>
-            </div>
+            <p itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+              <span class="muted">US registered address</span><br>
+              <span itemprop="streetAddress">421 E Main St</span><br>
+              <span itemprop="addressLocality">Riverton, WY 82501</span>, <span itemprop="addressCountry">USA</span>
+            </p>
+          </address>
         </div>
-
-        <!-- Contact Section -->
-        <div class="footer-middle" itemscope itemtype="http://schema.org/Organization">
-            <h4>Our Global Offices</h4>
-            <div class="address-section">
-                <div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
-                    <p>
-                        <strong>Headquarters</strong><br>
-                        <span itemprop="streetAddress">Sremski Front 26/V</span><br>
-                        <span itemprop="addressLocality">Stip</span>,
-                        <span itemprop="addressCountry">Macedonia</span>
-                    </p>
-                </div>
-                <div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
-                    <p>
-                        <strong>US Office</strong><br>
-                        <span itemprop="streetAddress">421 E Main St Riverton, WY 82501</span><br>
-                        <span itemprop="addressCountry">USA</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- CTA Section -->
-        <div class="footer-right">
-            <h4>Ready to Transform Your Business?</h4>
-            <button class="cta-button" (click)="navigateToContact()" 
-                    aria-label="Contact us to discuss your project">
-                <span>Let's Connect</span>
-                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
-        </div>
+      </nav>
     </div>
 
-    <!-- Footer Bottom -->
-    <div class="footer-bottom">
-        <nav class="legal-links" aria-label="Legal links">
-            <a [routerLink]="['/privacy-policy']" 
-               routerLinkActive="active"
-               class="legal-link"
-               aria-label="View Privacy Policy">Privacy Policy</a>
-        </nav>
-        <p>&copy; <span itemprop="copyrightYear">2024</span> 
-           <span itemprop="copyrightHolder">ResolVR</span>. All rights reserved.</p>
+    <div class="footer__mast">
+      <p class="footer__word" itemprop="name" aria-label="resolvr">resol<span class="footer__vr" aria-hidden="true">vr</span></p>
+      <p class="footer__desc" itemprop="description">Custom software, AI solutions, cloud architecture and dedicated senior teams. Remote-first, working with clients across Europe and the US.</p>
     </div>
+
+    <div class="footer__base">
+      <p>&copy; {{ year }} ResolVR. Since 2023.</p>
+      <a routerLink="/privacy-policy" class="footer__legal">Privacy policy</a>
+      <a href="mailto:contact@resolvr.dev" class="footer__mail" itemprop="email">contact&#64;resolvr.dev</a>
+    </div>
+  </div>
 </footer>

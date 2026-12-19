@@ -19,24 +19,14 @@ export class PerformanceService {
       '/assets/logos/mm.svg',
       '/assets/logos/ugd.webp',
       '/assets/logos/elj.svg',
-      '/assets/logos/makpetrol3.webp',
-      '/assets/team.webp',
-      '/assets/team-work.webp'
+      '/assets/logos/makpetrol3.webp'
     ]],
     
     // About page assets
-    ['/about', [
-      '/assets/team.webp',
-      '/assets/team-work.webp'
-    ]],
+    ['/about', []],
     
     // Services page assets
     ['/services', [
-      '/assets/images/customSoftware.webp',
-      '/assets/images/contImprov.webp',
-      '/assets/images/teamAugment.webp',
-      '/assets/images/iot.webp',
-      '/assets/images/custom-dev.webp'
     ]],
     
     // Our Work page assets
@@ -53,13 +43,11 @@ export class PerformanceService {
     
     // Individual project pages - use existing files
     ['/our-work/iskratel', [
-      '/assets/logos/iskratel.webp',
-      '/assets/projects/iskratel/iskratel-team.webp'
+      '/assets/logos/iskratel.webp'
     ]],
     
     ['/our-work/kontron', [
-      '/assets/logos/kontron.webp',
-      '/assets/projects/kontron/kontron-team.webp'
+      '/assets/logos/kontron.webp'
     ]],
     
     ['/our-work/hotel-park', [
@@ -90,12 +78,9 @@ export class PerformanceService {
     ['/our-work/city-gym', [
       '/assets/logos/elj.svg',
       '/assets/logos/cityGym.webp',
-      '/assets/projects/city-gym/hero/hero1.webp',
-      '/assets/projects/city-gym/hero/hero2.webp',
       '/assets/projects/city-gym/hero/hero3.webp',
       '/assets/projects/city-gym/hero/hero4.webp',
-      '/assets/projects/city-gym/hero/hero5.webp',
-      '/assets/projects/city-gym/app/overview.webp'
+      '/assets/projects/city-gym/hero/hero5.webp'
     ]],
     
     // Contact page assets
@@ -105,8 +90,7 @@ export class PerformanceService {
     
     // Careers page assets
     ['/careers', [
-      '/assets/resolvr-logo.webp',
-      '/assets/team.webp'
+      '/assets/resolvr-logo.webp'
     ]]
   ]);
   

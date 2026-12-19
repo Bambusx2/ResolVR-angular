@@ -1,5 +1,7 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router, NavigationEnd, RouterModule } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-navbar',
@@ -12,71 +14,40 @@ export class HeaderComponent implements OnInit {
   isScrolled = false;
   menuOpen = false;
   dropdownOpen = false;
-  activeSection: string = '';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {}
 
   ngOnInit(): void {
-    this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        const url = event.urlAfterRedirects;
-
-        // Determine the active section
-        if (url.startsWith('/home')) {
-          this.activeSection = 'home';
-        } else if (url.startsWith('/about')) {
-          this.activeSection = 'about';
-        } else if (url.startsWith('/services')) {
-          this.activeSection = 'services';
-
-          // ✅ Keep dropdown open if inside a services subpage
-          this.dropdownOpen = url !== '/services' && url !== '/services/';
-        } else if (url.startsWith('/careers')) {
-          this.activeSection = 'careers';
-        } else if (url.startsWith('/contact-us')) {
-          this.activeSection = 'contact';
-        } else {
-          this.activeSection = '';
-        }
-
-        // Close the menu when navigating (but not dropdown for services subpages)
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => {
         this.menuOpen = false;
-      }
-    });
-
-    // ✅ Auto-expand dropdown when page loads (if inside /services/*)
-    if (this.router.url.startsWith('/services') && this.router.url !== '/services') {
-      this.dropdownOpen = true;
-    }
+        this.dropdownOpen = false;
+      });
   }
 
   @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.isScrolled = window.scrollY > 50;
+  onWindowScroll(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isScrolled = window.scrollY > 8;
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.menuOpen = false;
+    this.dropdownOpen = false;
   }
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
-
-    // If opening the menu and inside a sub-section, keep "Services" dropdown open
-    if (this.menuOpen && this.activeSection === 'services') {
-      this.dropdownOpen = this.router.url !== '/services' && this.router.url !== '/services/';
-    }
   }
 
-  toggleDropdown(event: Event): void {
-    if (window.innerWidth <= 768) { // Mobile only
-      event.preventDefault(); // Prevent default link behavior on mobile
+  toggleDropdown(): void {
+    this.dropdownOpen = !this.dropdownOpen;
+  }
 
-      if (!this.dropdownOpen) {
-        // ✅ First click: Open dropdown instead of navigating
-        this.dropdownOpen = true;
-      } else {
-        // ✅ Second click: Navigate to /services
-        this.router.navigate(['/services']);
-        this.menuOpen = false; // Close the mobile menu
-        this.dropdownOpen = false; // Reset dropdown state
-      }
-    }
+  closeDropdown(): void {
+    this.dropdownOpen = false;
   }
 }

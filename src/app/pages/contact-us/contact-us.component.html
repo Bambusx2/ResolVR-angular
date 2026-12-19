@@ -1,119 +1,135 @@
-<div class="contact-us-container">
-    <div class="contact-us-header">
-      <h1>Let's Start <em>Building</em></h1>
-      <p>
-        Looking to <strong>scale your development</strong>, <strong>enhance your product</strong>,
-        or <strong>expand your team</strong> with <strong>top-tier talent</strong>? ResolVR specializes
-        in <strong>team augmentation</strong>, <strong>offshore outsourcing</strong>, and
-        <strong>product innovation</strong>. Let's <strong>collaborate</strong> and build something extraordinary
-        together. <span class="rocket"><i class="fa-solid fa-rocket"></i></span>
-      </p>
+<section class="page-hero contact" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__head">
+      <h1 id="contact-title">Let’s start building.<br><span class="quiet">Tell us what you need.</span></h1>
+      <p class="lead">A team, a product or AI inside the systems you run. A few lines about what you are building is enough to start.</p>
+
+      <dl class="contact__facts">
+        <div>
+          <dt>Email</dt>
+          <dd><a class="link" href="mailto:contact@resolvr.dev">contact&#64;resolvr.dev</a></dd>
+        </div>
+        <div>
+          <dt>Headquarters</dt>
+          <dd><address>Sremski Front 26/V<br />Štip, Macedonia</address></dd>
+        </div>
+        <div>
+          <dt>US registered address</dt>
+          <dd><address>421 E Main St<br />Riverton, WY 82501</address></dd>
+        </div>
+      </dl>
     </div>
-  
-    <div class="contact-form-container">
-      <form #form="ngForm" (ngSubmit)="submitForm(form)">
-        <div class="form-row">
-          <!-- Name Field -->
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input
-              type="text"
-              id="name"
-              placeholder="John Doe"
-              [(ngModel)]="formData.name"
-              name="name"
-              required
-              minlength="2"
-              pattern="[a-zA-Z\s]*"
-              #nameField="ngModel"
-            />
-            <p class="error-text" [class.error-visible]="nameField.invalid && nameField.touched">
-              Invalid Name: Only letters & spaces (min 2 chars).
-            </p>
-          </div>
-  
-          <!-- Email Field -->
-          <div class="form-group">
-            <label for="email">Your Email</label>
-            <input
-              type="email"
-              id="email"
-              placeholder="example@domain.com"
-              [(ngModel)]="formData.email"
-              name="email"
-              required
-              #emailField="ngModel"
-            />
-            <p class="error-text" [class.error-visible]="emailField.invalid && emailField.touched">
-              Invalid Email: Please enter a valid email address.
-            </p>
-          </div>
+
+    <form class="contact__form" #form="ngForm" (ngSubmit)="submitForm(form)" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input
+          type="text"
+          id="name"
+          autocomplete="name"
+          placeholder="Your full name"
+          [(ngModel)]="formData.name"
+          name="name"
+          required
+          minlength="2"
+          #nameField="ngModel"
+          [attr.aria-invalid]="nameField.touched && (nameField.invalid || !isValidName()) ? 'true' : null"
+          [attr.aria-describedby]="nameField.touched && (nameField.invalid || !isValidName()) ? 'name-error' : null"
+        />
+        <p class="field__error" id="name-error" *ngIf="nameField.touched && (nameField.invalid || !isValidName())">{{ nameHint }}</p>
+      </div>
+
+      <div class="field">
+        <label for="email">Your email</label>
+        <input
+          type="email"
+          id="email"
+          autocomplete="email"
+          placeholder="example@domain.com"
+          [(ngModel)]="formData.email"
+          name="email"
+          required
+          #emailField="ngModel"
+          [attr.aria-invalid]="emailField.touched && !isValidEmail() ? 'true' : null"
+          [attr.aria-describedby]="emailField.touched && !isValidEmail() ? 'email-error' : null"
+        />
+        <p class="field__error" id="email-error" *ngIf="emailField.touched && !isValidEmail()">Enter a valid email, like name&#64;example.com.</p>
+      </div>
+
+      <div class="field">
+        <label for="company">Company name (optional)</label>
+        <input
+          type="text"
+          id="company"
+          autocomplete="organization"
+          placeholder="Your company"
+          [(ngModel)]="formData.company"
+          name="company"
+        />
+      </div>
+
+      <div class="field">
+        <label for="service">Service you are interested in</label>
+        <span class="select">
+        <select
+          id="service"
+          [(ngModel)]="formData.service"
+          name="service"
+          required
+          #serviceField="ngModel"
+          [attr.aria-invalid]="serviceField.touched && serviceField.invalid ? 'true' : null"
+          [attr.aria-describedby]="serviceField.touched && serviceField.invalid ? 'service-error' : null"
+        >
+          <option value="" disabled selected>Select a service</option>
+          <option value="team-augmentation">Team augmentation</option>
+          <option value="outsourcing">A whole project, outsourced</option>
+          <option value="product-development">Product development</option>
+          <option value="product-improvement">Product improvement</option>
+          <option value="ai-solutions">AI solutions</option>
+          <option value="consulting">Consulting</option>
+          <option value="uiux">UI/UX design</option>
+          <option value="web-development">Web development</option>
+          <option value="mobile-development">Mobile app development</option>
+        </select>
+        </span>
+        <p class="field__error" id="service-error" *ngIf="serviceField.touched && serviceField.invalid">Choose the service you are interested in.</p>
+      </div>
+
+      <div class="field field--wide">
+        <label for="message">Your message</label>
+        <textarea
+          id="message"
+          rows="5"
+          placeholder="Tell us about your needs or project goals"
+          [(ngModel)]="formData.message"
+          name="message"
+          required
+          minlength="10"
+          #messageField="ngModel"
+          [attr.aria-invalid]="messageField.touched && (messageField.invalid || !isValidMessage()) ? 'true' : null"
+          [attr.aria-describedby]="messageField.touched && (messageField.invalid || !isValidMessage()) ? 'message-error' : null"
+        ></textarea>
+        <p class="field__error" id="message-error" *ngIf="messageField.touched && (messageField.invalid || !isValidMessage())">Message must be at least 10 characters long.</p>
+      </div>
+
+      <div class="field--wide contact__submit">
+        <button type="submit" class="btn contact__send" [disabled]="sending" [attr.aria-disabled]="!sending && !validateForm() ? 'true' : null" [attr.aria-busy]="sending ? 'true' : null" [attr.aria-describedby]="!sending && !validateForm() ? 'send-hint' : null">
+          {{ sending ? 'Sending…' : 'Send message' }}
+        </button>
+        <p class="contact__hint" id="send-hint" *ngIf="!sending && !validateForm()">Still needed: {{ missingText() }}.</p>
+        <div class="contact__status" role="status" aria-live="polite">
+          <p *ngIf="successMessage" class="contact__ok">{{ successMessage }}</p>
+          <p *ngIf="sendError" class="contact__fail" role="alert">{{ sendError }} You can also write to <a class="link" href="mailto:contact@resolvr.dev">contact&#64;resolvr.dev</a>.</p>
         </div>
-  
-        <div class="form-row">
-          <!-- Company Field -->
-          <div class="form-group">
-            <label for="company">Company Name (Optional)</label>
-            <input
-              type="text"
-              id="company"
-              placeholder="Your Company"
-              [(ngModel)]="formData.company"
-              name="company"
-            />
-          </div>
-  
-          <!-- Service Field -->
-          <div class="form-group">
-            <label for="service">Services You Are Interested In</label>
-            <select
-              id="service"
-              [(ngModel)]="formData.service"
-              name="service"
-              required
-              #serviceField="ngModel"
-            >
-              <option value="" disabled selected>Select a service</option>
-              <option value="team-augmentation">Team Augmentation</option>
-              <option value="outsourcing">Offshore Outsourcing</option>
-              <option value="product-development">Product Development</option>
-              <option value="product-improvement">Product Improvement</option>
-              <option value="consulting">Consulting</option>
-              <option value="uiux">UI/UX Design</option>
-              <option value="web-development">Web Development</option>
-              <option value="mobile-development">Mobile App Development</option>
-            </select>
-            <p class="error-text" [class.error-visible]="serviceField.invalid && serviceField.touched">
-              Please select a service before submitting.
-            </p>
-          </div>
+        <div class="contact__next">
+          <h2 class="contact__next-head">What happens next</h2>
+          <ol>
+            <li>We reply within one business day, with questions or a time to talk.</li>
+            <li>We sign an NDA before the first detailed call, if you need one.</li>
+            <li>We scope the work with you and send a proposal. Your details stay with us.</li>
+          </ol>
         </div>
-  
-        <!-- Message Field -->
-        <div class="form-group">
-          <label for="message">Your Message</label>
-          <textarea
-            id="message"
-            rows="4"
-            placeholder="Tell us about your needs or project goals"
-            [(ngModel)]="formData.message"
-            name="message"
-            required
-            minlength="10"
-            #messageField="ngModel"
-          ></textarea>
-          <p class="error-text" [class.error-visible]="messageField.invalid && messageField.touched">
-            Message must be at least 10 characters long.
-          </p>
-        </div>
-  
-        <!-- Submit Button -->
-        <button type="submit" class="cta-button" [disabled]="!validateForm()">Send Message →</button>
-      </form>
-  
-      <!-- Success/Error Messages -->
-      <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
-      <!-- <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div> -->
-    </div>
+      </div>
+    </form>
   </div>
-  
+</section>

@@ -15,7 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withPreloading(SelectivePreloadingStrategy),
-      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })
     ),
     provideAnimations(),
     // Removed provideClientHydration() as we're not using SSR

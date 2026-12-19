@@ -1,9 +1,11 @@
-<app-particles></app-particles>
+<a class="skip" href="#main">Skip to content</a>
 <app-navbar></app-navbar>
-<router-outlet></router-outlet>
+<main id="main" tabindex="-1">
+  <router-outlet></router-outlet>
+</main>
 
-<button id="backToTop" class="back-to-top" [ngClass]="{ 'show': isScrolled }" (click)="scrollToTop()">
-    ⬆
-</button>  
+<button type="button" class="back-to-top" [class.show]="isScrolled" (click)="scrollToTop()" aria-label="Back to top">
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
 
 <app-footer></app-footer>

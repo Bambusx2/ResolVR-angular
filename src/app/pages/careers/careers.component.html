@@ -1,43 +1,62 @@
-<section id="careers" class="careers-section">
-    <!-- Header -->
-    <div class="careers-header">
-        <h1>Join Our Team</h1>
-        <p>
-            At <span class="highlight">ResolVR</span>, we're always looking for passionate and talented individuals
-            to help us create cutting-edge solutions.
-        </p>
+<header class="page-hero">
+  <div class="container">
+    <h1>Join our team.<br><span class="quiet">Every role is senior.</span></h1>
+    <p class="lead careers-lead">Every engineer at ResolVR has 10+ years of experience. Apply by email, or send your CV for a future role.</p>
+    <div class="actions">
+      <a class="btn" [href]="applyHref()">Send us your CV</a>
     </div>
+  </div>
+</header>
 
-    <!-- Career Cards -->
-    <div class="careers-content">
-        <ng-container *ngIf="careers.length > 0; else noPositions">
-            <div class="career-card" 
-                 *ngFor="let career of careers; let i = index"
-                 [class.hovered]="hoveredIndex === i"
-                 (mouseenter)="setHoveredCard(i)"
-                 (mouseleave)="clearHoveredCard()"
-                 [attr.data-aos]="'fade-up'"
-                 [attr.data-aos-delay]="i * 100">
-                <div class="card-content">
-                    <h2><i [class]="career.icon"></i> {{career.title}}</h2>
-                    <p>{{career.description}}</p>
-                    <ul class="requirements">
-                        <li *ngFor="let requirement of career.requirements">
-                            {{requirement}}
-                        </li>
-                    </ul>
-                </div>
-                <a href="#apply" class="button">Apply Now</a>
-            </div>
-        </ng-container>
+<section class="careers careers--how" aria-labelledby="careers-how">
+  <div class="container">
+    <h2 id="careers-how" class="calm-head">How we work.<br><span class="quiet">Remote-first, since day one.</span></h2>
+    <ul class="rows">
+      <li>
+        <h3>Work from anywhere</h3>
+        <p>We are remote-first. Work from where you do your best work; no relocation, no daily commute.</p>
+      </li>
+      <li>
+        <h3>Your client’s hours</h3>
+        <p>You overlap with the working day of the team you build for, in Europe, the US or Asia.</p>
+      </li>
+      <li>
+        <h3>Straight to the client</h3>
+        <p>You talk to the client’s product owners directly and own your part of the product, from first call to release.</p>
+      </li>
+      <li>
+        <h3>Products you stay with</h3>
+        <p>Our partnerships run for years, like 3+ with Kontron, so you see your work grow.</p>
+      </li>
+    </ul>
+  </div>
+</section>
 
-        <ng-template #noPositions>
-            <div class="no-positions">
-                <i class="fas fa-briefcase"></i>
-                <h2>No Open Positions</h2>
-                <p>We currently don't have any open positions, but feel free to check back later or send us your CV for future opportunities.</p>
-                <a href="/contact-us" class="button">Contact Us</a>
-            </div>
-        </ng-template>
-    </div>
+<section class="careers" aria-labelledby="careers-roles">
+  <div class="container">
+    <h2 id="careers-roles" class="calm-head">Open roles.<br><span class="quiet">All senior, all by email.</span></h2>
+
+    <ul class="rows roles" *ngIf="careers.length > 0; else noPositions">
+      <li *ngFor="let career of careers">
+        <div class="role">
+          <h3>{{ career.title }}</h3>
+          <p>{{ career.description }}</p>
+        </div>
+        <div class="role__detail">
+          <ul class="role__reqs" [attr.aria-label]="'Requirements for ' + career.title">
+            <li *ngFor="let requirement of career.requirements">{{ requirement }}</li>
+          </ul>
+          <a class="link" [href]="applyHref(career.title)" [attr.aria-label]="'Apply for ' + career.title + ' by email'">Apply by email</a>
+        </div>
+      </li>
+    </ul>
+
+    <ng-template #noPositions>
+      <div class="none">
+        <h3>No open positions</h3>
+        <p>We currently don’t have any open positions, but feel free to check back later or send us your CV for future opportunities.</p>
+        <p><a class="link" routerLink="/contact-us">Contact us</a></p>
+      </div>
+    </ng-template>
+  </div>
 </section>

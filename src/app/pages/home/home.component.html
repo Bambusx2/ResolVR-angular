@@ -1,118 +1,68 @@
 <section id="home" class="hero" aria-labelledby="hero-heading">
-  <div class="hero-content">
-    <h1 id="hero-heading">
-      Empowering Businesses<br>with <span class="highlight">Elite Tech Talent</span> &amp; Scalable Solutions
-    </h1>
-    <p class="partner-tagline" aria-live="polite">ResolVR – <i>"Your Partner in Offshore IT Success."</i></p>
-    <div class="shiny-line" aria-hidden="true"></div>    
-    <a href="/services" class="cta-button" aria-label="Explore ResolVR Services" role="button">Explore Our Services →</a>
+  <div class="hero__network">
+    <app-logo-network [logos]="networkLogos"></app-logo-network>
   </div>
-</section>
+  <p class="visually-hidden">Clients we have worked with: {{ clientNames }}.</p>
 
-<section class="partner-carousel" aria-labelledby="partners-heading">
-  <div class="title-section">
-    <h2 id="partners-heading" class="section-title">Trusted by Industry Leaders</h2>
-    <div class="shiny-line" aria-hidden="true"></div>
-  </div>
-  
-  <div class="carousel-container" role="region" aria-label="Partner logos carousel">
-    <div class="logo-track">
-      <div class="partner-icon" *ngFor="let partner of partners" [attr.title]="partner.name">
-        <a [href]="partner.website" target="_blank" rel="noopener noreferrer" class="partner-link" [attr.aria-label]="'Visit ' + partner.name + '\'s website'">
-          <div class="partner-logo">
-            <img 
-              [src]="partner.logo"
-              [alt]="partner.alt">
-          </div>
-        </a>
-      </div>
-      <!-- Duplicate for infinite scrolling -->
-      <div class="partner-icon" *ngFor="let partner of partners" [attr.title]="partner.name">
-        <a [href]="partner.website" target="_blank" rel="noopener noreferrer" class="partner-link" [attr.aria-label]="'Visit ' + partner.name + '\'s website'">
-          <div class="partner-logo">
-            <img 
-              [src]="partner.logo"
-              [alt]="partner.alt">
-          </div>
-        </a>
+  <div class="container hero__foot">
+    <h1 id="hero-heading">Software built to last.<br><span class="quiet">By a team that stays.</span></h1>
+    <div class="hero__bar">
+      <p class="hero__note">A remote-first team, founded in Macedonia, building products, AI and dedicated teams for companies in Europe and the US.</p>
+      <div class="hero__actions">
+        <a routerLink="/contact-us" class="btn">Start a project</a>
+        <a routerLink="/our-work" class="btn btn--quiet">See our work</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="about" class="about-us" aria-labelledby="about-heading">
-  <div class="about-container">
-    <div class="about-content">
-      <h2 id="about-heading">About <span class="highlight">ResolVR</span></h2>
-      <p>
-        At <span class="highlight">ResolVR</span>, we craft innovative, reliable, and efficient software solutions for startups and enterprises. 
-        We prioritize collaboration and innovation to bring impactful solutions to life.
-      </p>
-      <p>
-        Our dedicated team, with years of industry experience, delivers scalable, cutting-edge technology to help businesses 
-        reach their goals and adapt to evolving markets.
-      </p>
-    </div>
-    <div class="about-stats">
-      <div class="stat-card">
-        <h3>7+</h3>
-        <p>Years of Experience</p>
-      </div>
-      <div class="stat-card">
-        <h3>50+</h3>
-        <p>Successful Projects</p>
-      </div>
-      <div class="stat-card">
-        <h3>20+</h3>
-        <p>Global Clients</p>
-      </div>
-    </div>
-  </div>
-  <a href="/about" class="cta-button" aria-label="Learn more about ResolVR" role="button">Learn More →</a>
-
+<section class="promise" aria-label="How we work with you">
+  <ul class="container promise__list">
+    <li *ngFor="let p of promises"><b>{{ p.value }}</b><span>{{ p.label }}</span></li>
+  </ul>
 </section>
 
-<!-- Simplified Services Section -->
-<section id="services" class="services-overview" aria-labelledby="services-heading">
+<section id="results" class="section" aria-labelledby="results-heading">
   <div class="container">
-    <h2 id="services-heading" class="section-title">Expert Software Development & IT Solutions</h2>
-    <p class="services-text">
-      We provide <span class="highlight">scalable</span>, <span class="highlight">custom</span>, and  <span class="highlight">high-performance</span> software solutions tailored to your business needs.
-      Whether you need dedicated developers, system architecture, or full-scale product development, we've got you covered.
-    </p>
-    <a href="/services" class="cta-button" aria-label="Discover ResolVR services" role="button">Discover More →</a>`
-  </div>
-</section>
-
-<section class="partner-carousel technologies" aria-labelledby="technologies-heading">
-  <div class="title-section">
-    <h2 id="technologies-heading" class="section-title">Technologies We Use</h2>
-    <div class="shiny-line" aria-hidden="true"></div>
-  </div>
-  
-  <div class="carousel-container" role="region" aria-label="Technologies we use carousel">
-    <div class="logo-track">
-      <div class="tech-icon" *ngFor="let tech of techStack" [attr.title]="tech.title">
-        <img 
-          [src]="tech.iconPath" 
-          [alt]="tech.title + ' icon'"
-          role="img"
-          [attr.aria-label]="tech.title + ' icon'"
-        />
-        <span class="tech-name">{{tech.title}}</span>
-      </div>
-      <!-- Duplicate for infinite scrolling -->
-      <div class="tech-icon" *ngFor="let tech of techStack" [attr.title]="tech.title">
-        <img 
-          [src]="tech.iconPath" 
-          [alt]="tech.title + ' icon'"
-          role="img"
-          [attr.aria-label]="tech.title + ' icon'"
-        />
-        <span class="tech-name">{{tech.title}}</span>
-      </div>
-    </div>
+    <h2 id="results-heading" class="calm-head">Measured by our clients.<br><span class="quiet">Not by us.</span></h2>
+    <ul class="figures">
+      <li *ngFor="let r of results">
+        <a [routerLink]="['/our-work', r.slug]">
+          <b class="num" data-count>{{ r.value }}</b>
+          <span class="figures__label">{{ r.label | sentence }}</span>
+          <span class="figures__client">{{ r.client }}</span>
+          <span class="figures__more">Read the case study</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
 <app-testimonials></app-testimonials>
+
+<section id="services" class="section" aria-labelledby="services-heading">
+  <div class="container svc-wrap">
+    <h2 id="services-heading" class="calm-head">What we build.<br><span class="quiet">For you, at your hours.</span></h2>
+    <ul class="svc">
+      <li *ngFor="let svc of services">
+        <a [routerLink]="svc.route" class="svc__row">
+          <span class="svc__title">{{ svc.title }}</span>
+          <span class="svc__line">{{ svc.line }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<app-engagement-path></app-engagement-path>
+
+<section class="tech" aria-label="Technologies we use">
+  <div class="marquee" style="--speed: 80s">
+    <ul class="marquee__track keep-motion">
+      <li *ngFor="let tech of serious" class="chip"><img [src]="tech.iconPath" alt="" width="20" height="20" loading="lazy" decoding="async">{{ tech.title }}</li>
+    </ul>
+    <ul class="marquee__track keep-motion" aria-hidden="true">
+      <li *ngFor="let tech of serious" class="chip"><img [src]="tech.iconPath" alt="" width="20" height="20" loading="lazy" decoding="async">{{ tech.title }}</li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+{
+  "title": "Choose the visual world for resolvr.dev",
+  "question": "The roll assigned Nove tendencije: Yugoslav modernist and op-art posters. Keep it, take my pick, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Nove tendencije",
+      "kicker": "THE ROLL",
+      "lineage": "Zagreb's New Tendencies (1961-73), Iskra and EXAT 51 posters, early computer art",
+      "thesis": "Your region's own modernism: a precise, kinetic poster where flat navy, teal and bone planes do the talking.",
+      "palette": ["#0c1a33", "#2fd3bd", "#efeadf", "#13264a"],
+      "materials": ["flat screen-printed colour planes", "op-art line fields that move", "extended grotesk headlines"],
+      "viewport": "Ruled index nav; a huge extended headline; a teal op-art disc that ripples under the cursor; the three client results as flat colour blocks at the base.",
+      "risk": "Reads retro if the type is set timidly or the motion is decorative instead of kinetic.",
+      "raised": [
+        {"from": "textiles-weave-drape-fashion-drawcord-transforming-cape", "raise": "One switch, Tech lead or Business owner, recomposes the hero's proof and path in a single move."},
+        {"from": "exhibition-museum-curation-provenance-ribbon", "raise": "One continuous teal line runs down the page as the engagement path: define, match, onboard, scale."},
+        {"from": "risograph-web-system", "raise": "Colour lives only as flat, overlapping planes: no gradients, no glow, no glass."},
+        {"from": "posters-covers-sleeves-angura-theatre-poster", "raise": "Navigation and services sit in a dense ruled index of cells, like a poster's billing border."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Engineering sheet",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "technical drawing sheets and blueprints",
+      "thesis": "Every page is a drawing sheet of a system built to spec, with the results in the title block.",
+      "palette": ["#0d2244", "#7fe3d4", "#e9f3f1"],
+      "materials": ["blueprint grid", "dimension lines", "title block"],
+      "viewport": "A framed sheet: headline drawn on the grid, a part outline on the right, the results in the title block corner.",
+      "risk": "The obvious engineering metaphor; many studios ship a blueprint page, so it reads familiar.",
+      "html": ".impeccable/mocks/decision/pick.html",
+      "comp": ".impeccable/mocks/decision/pick.png"
+    },
+    {
+      "id": "challenger-cape", "kind": "challenger", "catalogId": "textiles-weave-drape-fashion-drawcord-transforming-cape",
+      "label": "Drawcord cape", "verdict": "declined", "lineage": "transforming fashion",
+      "thesis": "One pull transforms a flat plane into structure.", "palette": ["#0b0b0b", "#c9a227", "#3a3a3a"],
+      "materials": ["black silk", "gold cord"], "viewport": "A flat black plane gathering into a shell.",
+      "case": "Fuses poorly: neither buyer identifies with couture.", "risk": "Luxury costume on a software firm.",
+      "kept": "One control that recomposes the whole layout."
+    },
+    {
+      "id": "challenger-ribbon", "kind": "challenger", "catalogId": "exhibition-museum-curation-provenance-ribbon",
+      "label": "Provenance ribbon", "verdict": "declined", "lineage": "museum provenance",
+      "thesis": "One line carries an object's whole history.", "palette": ["#e6dcc6", "#b3261e", "#6b6b6b"],
+      "materials": ["archival buff", "red silk"], "viewport": "A red ribbon threading dated folds.",
+      "case": "Fuses poorly: archival, not operational.", "risk": "Too slow for a services sale.",
+      "kept": "One continuous line through the page."
+    },
+    {
+      "id": "challenger-phosphor", "kind": "challenger", "catalogId": "signals-instruments-phosphor-terminal-midnight",
+      "label": "Phosphor terminal", "verdict": "declined", "lineage": "green-screen terminals",
+      "thesis": "The site as a live transcript.", "palette": ["#050805", "#33ff66", "#0f3d1a"],
+      "materials": ["phosphor glow", "bitmap mono"], "viewport": "A blinking cursor typing the offer.",
+      "case": "Fuses poorly: the coder costume, and business owners do not read terminals.", "risk": "The AI-generic dark-neon cluster again.",
+      "kept": "States print as type, never as chrome badges."
+    },
+    {
+      "id": "challenger-riso", "kind": "challenger", "catalogId": "risograph-web-system",
+      "label": "Risograph", "verdict": "declined", "lineage": "Riso zines",
+      "thesis": "Spot inks misregistered on paper.", "palette": ["#f4efe4", "#ff48b0", "#0078bf", "#ffe800"],
+      "materials": ["fluoro spot ink", "grain"], "viewport": "Pink and blue shapes out of register.",
+      "case": "Fuses poorly: zine energy loses CTO trust.", "risk": "Playful where buyers want certainty.",
+      "kept": "Flat overlapping colour planes instead of gradients."
+    },
+    {
+      "id": "challenger-angura", "kind": "challenger", "catalogId": "posters-covers-sleeves-angura-theatre-poster",
+      "label": "Underground theatre poster", "verdict": "declined", "lineage": "1960s Tokyo theatre posters",
+      "thesis": "A packed silkscreen bill.", "palette": ["#e34234", "#00a86b", "#ffd300", "#ffffff"],
+      "materials": ["silkscreen", "hand lettering"], "viewport": "Collage heads inside a dated border.",
+      "case": "Fuses poorly: chaotic for a trust sale.", "risk": "Illegible offer.",
+      "kept": "A dense ruled border of cells as navigation."
+    },
+    {
+      "id": "challenger-console", "kind": "challenger", "catalogId": "digital-design-canon-console-dashboard-atmosphere",
+      "label": "Console void", "verdict": "declined", "lineage": "game console menus",
+      "thesis": "Glowing objects floating in a dark void.", "palette": ["#05070d", "#dfe6f0", "#ffb547"],
+      "materials": ["fog", "particles"], "viewport": "Memory towers drifting in fog.",
+      "case": "Fuses poorly: it is the current dark-glow look the owner rejected.", "risk": "AI-generic.",
+      "kept": "The chosen thing swells forward while the rest recede."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "A dark tech-agency site, executed impeccably.",
+    "palette": ["#0b1020", "#5eead4", "#ffffff"],
+    "materials": ["dark ground", "glow accents", "card grids"],
+    "viewport": "Headline left, proof panel right, logo strip, card rows.",
+    "risk": "Indistinguishable from the competition by design; close to what the owner called AI-generic."
+  },
+  "steer": true
+}

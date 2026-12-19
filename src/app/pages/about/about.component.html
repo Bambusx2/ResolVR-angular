@@ -1,110 +1,55 @@
-<section class="about-section">
-  <!-- Hero Section -->
-  <div class="about-container">
-    <!-- Left: Team Image -->
-    <div class="about-image" data-aos="fade-right">
-      <img src="assets/team.webp" alt="Our Expert Team at Work" />
-    </div>
-
-    <!-- Right: About Content -->
-    <div class="about-content" data-aos="fade-left">
-      <h1 class="about-title">
-        <i class="fa-solid fa-rocket"></i> Powering Businesses with 
-        <span class="highlight">Future-Ready Tech</span>
-      </h1>
-      
-      <p class="about-text">
-        <strong>From vision to reality.</strong> We don't just develop software—we create transformative digital solutions that fuel innovation and growth.
-      </p>
-      
-      <p class="about-text">
-        With <strong>7+ years of expertise</strong>, we specialize in 
-        <strong>AI-powered cloud integration</strong>, custom software development, and 
-        next-gen system architectures—turning bold ideas into impactful realities.
-      </p>
-
-      <p class="about-text">
-        Our elite team of developers, cloud engineers, and business strategists collaborates with startups and enterprises worldwide, delivering  
-        <strong>scalable, high-performance solutions</strong> tailored to unique needs.
-      </p>
-    </div>
+<header class="page-hero">
+  <div class="container">
+    <h1>Started by two engineers.<br><span class="quiet">Now a senior team.</span></h1>
+    <p class="lead about-lead">Founded in 2023, remote-first from day one. Every engineer on the team has 10+ years of experience.</p>
   </div>
+</header>
 
-  <!-- Features Grid -->
-  <div class="features-container">
-    <h2 class="features-title">
-      <i class="fa-solid fa-star"></i> Why Industry Leaders Choose ResolVR
-    </h2>
-    
-    <div class="features-grid">
-      <div class="feature-card" *ngFor="let feature of stats" data-aos="fade-up">
-        <div class="feature-icon">
-          <i class="fa-solid {{feature.icon}}"></i>
-        </div>
-        <h3>{{feature.title}}</h3>
-        <p>{{feature.description}}</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Call to Action Button -->
-  <div class="cta-container">
-    <a href="/contact-us" class="cta-button"><i class="fa-solid fa-star"></i> Build the Future With Us →</a>
-  </div>
-
-  <!-- Additional Content Section -->
-  <div class="about-extra">
-    <div class="extra-content" data-aos="fade-right">
-      <h2 class="about-title"> <i class="fa-solid fa-rocket"></i> Driving Digital Transformation</h2>
-      <p class="about-text">
-        At ResolVR, we go beyond software—we craft intelligent, scalable, and secure tech solutions that redefine industries.
-      </p>
-      <p class="about-text">
-        Whether you're a startup disrupting markets or a global enterprise streamlining operations,  
-        <strong>we empower your success</strong> through transformative technology.
-      </p>
-    </div>
-
-    <div class="extra-image" data-aos="fade-left">
-      <img src="assets/team-work.webp" alt="Tech Innovation at ResolVR" />
-    </div>
-  </div>
-
-  <!-- CEO Quote Section -->
-  <div class="quote-card" data-aos="fade-up">
-    <blockquote>
-      <p>
-        "At <span class="highlight">ResolVR</span>, we don't just solve problems—we create opportunities.  
-        Innovation, collaboration, and results are at the core of everything we do."
-      </p>
-      <cite>— Vlatko Ivanov, CEO, ResolVR</cite>
-    </blockquote>
-  </div>
-
-  <!-- Stats Section -->
-  <div class="about-stats">
-    <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
-      <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
-      <h3 class="stat-value">7+</h3>
-      <p class="stat-label">Years of Innovation</p>
-    </div>
-    
-    <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
-      <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
-      <h3 class="stat-value">50+</h3>
-      <p class="stat-label">Successful Projects</p>
-    </div>
-    
-    <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
-      <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
-      <h3 class="stat-value">20+</h3>
-      <p class="stat-label">Global Collaborations</p>
-    </div>
-    
-    <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
-      <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
-      <h3 class="stat-value">15+</h3>
-      <p class="stat-label">Industries Transformed</p>
+<section class="about-section about-section--first" aria-labelledby="about-story">
+  <div class="container about-split">
+    <h2 id="about-story" class="calm-head">Who we are.<br><span class="quiet">Senior engineers, at your hours.</span></h2>
+    <div class="about-story">
+      <p>ResolVR started in 2023, after years of freelance consulting. Iskratel, a client from those years, came with us and is still a partner today, now as part of Kontron.</p>
+      <p>The team is developers and cloud engineers, and every one of them has 10+ years of experience.</p>
+      <p>We build custom products, improve software you already run, add AI where it pays off, and put senior engineers inside your own team.</p>
+      <p>We are remote-first: every engineer works from where they do their best work, and we work your hours, in any time zone.</p>
     </div>
   </div>
 </section>
+
+<section class="about-section" aria-labelledby="about-timeline">
+  <div class="container">
+    <h2 id="about-timeline" class="calm-head about-timeline-head">The story so far.<br><span class="quiet">From freelance years to a team that stays.</span></h2>
+    <app-about-timeline></app-about-timeline>
+  </div>
+</section>
+
+<section class="about-section" aria-label="ResolVR in figures">
+  <div class="container">
+    <ul class="stats about-stats">
+      <li *ngFor="let stat of stats"><b>{{ stat.value }}</b><span>{{ stat.label }}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="about-values">
+  <div class="container">
+    <h2 id="about-values" class="calm-head">How we work with you.<br><span class="quiet">Five things you can hold us to.</span></h2>
+    <ul class="rows about-values">
+      <li *ngFor="let value of values">
+        <h3>{{ value.title }}</h3>
+        <p>{{ value.description }}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="about-section about-section--quote about-section--last section--tint" aria-label="A word from our CEO">
+  <div class="container">
+    <blockquote class="about-quote">
+      <footer><cite>ResolVR</cite><span>How we work</span></footer>
+      <p>“We earn the next project by making the last one work.”</p>
+    </blockquote>
+  </div>
+</section>
+

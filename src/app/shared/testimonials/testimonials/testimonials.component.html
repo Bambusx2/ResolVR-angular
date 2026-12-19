@@ -1,54 +1,21 @@
-<section class="testimonials" aria-label="Client Testimonials">
-    <!-- Add Particles Component -->
-    <app-particles></app-particles>
+<section class="testimonials section" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <h2 id="testimonials-heading" class="t-head">What our clients say.<br><span class="quiet">Six clients, signed.</span></h2>
 
-    <div class="testimonials-header">
-        <h2 class="section-title" role="heading" aria-level="2">What Our Clients Say</h2>
-        <p class="section-subtitle" role="doc-subtitle">Trusted by Industry Leaders</p>
-    </div>
-
-    <div class="testimonials-grid">
-        <article class="testimonial-card" 
-                 *ngFor="let testimonial of testimonials; let i = index"
-                 [style.--card-index]="i"
-                 (mouseenter)="setActiveTestimonial(i)"
-                 (mouseleave)="clearActiveTestimonial()"
-                 [attr.aria-label]="'Testimonial from ' + testimonial.name">
-            <div class="card-header">
-                <div class="client-info">
-                    <div class="company-logo">
-                        <img [src]="testimonial.logo"
-                             [alt]="testimonial.alt">
-                    </div>
-                    <div class="client-details">
-                        <h3 class="client-name">{{ testimonial.name }}</h3>
-                        <span class="client-position">{{ testimonial.position }}</span>
-                    </div>
-                </div>
-            </div>
-
-            <blockquote class="testimonial-content">
-                <div class="quote-icon">
-                    <i class="fas fa-quote-right"></i>
-                </div>
-                <p>{{ testimonial.text }}</p>
-            </blockquote>
-
-            <div class="rating">
-                <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]; let i = index" 
-                   [style.--i]="i"></i>
-            </div>
-        </article>
-    </div>
-
-    <div class="testimonials-nav">
-        <div class="nav-indicators">
-            <button *ngFor="let _ of testimonials; let i = index"
-                    class="indicator"
-                    [class.active]="i === currentIndex"
-                    (click)="setActiveTestimonial(i)"
-                    [attr.aria-label]="'View testimonial ' + (i + 1)">
-            </button>
-        </div>
-    </div>
+    <ul class="t-grid">
+      <li *ngFor="let t of testimonials" class="t-card">
+        <figure>
+          <figcaption class="t-who">
+            <span class="t-logo" [class.t-logo--dark]="t.darkTile"><img [src]="t.logo" [alt]="t.company" loading="lazy" decoding="async" width="56" height="56"></span>
+            <span class="t-name">
+              <span class="t-sign">{{ t.name }}</span>
+              <span class="t-role">{{ t.position }}, {{ t.company }}</span>
+            </span>
+          </figcaption>
+          <blockquote><p>{{ t.text }}</p></blockquote>
+        </figure>
+        <i class="fas fa-quote-right t-mark" aria-hidden="true"></i>
+      </li>
+    </ul>
+  </div>
 </section>

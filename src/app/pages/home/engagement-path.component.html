@@ -1,0 +1,74 @@
+<section #stage class="path" aria-labelledby="path-heading">
+  <div class="path__pin">
+    <div class="container path__grid">
+      <div class="path__copy">
+        <h2 id="path-heading" class="path__head">How it runs.<br><span class="quiet">From first message to years together.</span></h2>
+
+        <div class="path__progress" aria-hidden="true">
+          <span class="path__count"><b class="path__now">1</b> / {{ steps.length }}</span>
+          <span class="path__bars">
+            @for (s of steps; track s.title) { <i class="path__bar"><i></i></i> }
+          </span>
+        </div>
+
+        <ol class="path__steps">
+          @for (s of steps; track s.title; let i = $index) {
+            <li class="path__step" [class.is-active]="i === 0">
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.body }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <!-- ResolVR on the left, your team on the right: a message comes in, an NDA links you,
+           our engineers join your team, and the years together ring around it -->
+      <svg class="path__svg" viewBox="0 0 660 440" aria-hidden="true" focusable="false">
+        <!-- 1: your message, travelling to us (purple: the client's side) -->
+        <path class="path__ghost" d="M470 100 Q 300 10 120 176" />
+        <circle class="path__msg" r="6" cx="470" cy="100" />
+
+        <!-- 2: the NDA links the two teams -->
+        <line class="path__ghost" x1="164" y1="220" x2="348" y2="220" />
+        <line class="path__link" x1="164" y1="220" x2="348" y2="220" pathLength="1" />
+        <g class="path__nda">
+          <rect x="-16" y="-21" width="32" height="42" rx="4" />
+          <line x1="-8" y1="-10" x2="8" y2="-10" /><line x1="-8" y1="-2" x2="8" y2="-2" /><line x1="-8" y1="6" x2="3" y2="6" />
+          <text y="40">NDA</text>
+        </g>
+
+        <!-- ResolVR -->
+        <g class="path__hub">
+          <rect x="78" y="178" width="84" height="84" rx="18" />
+          <image href="assets/resolvr-logo.webp" x="96" y="200" width="48" height="43" />
+          <text x="120" y="292">ResolVR</text>
+        </g>
+
+        <!-- your team: their engineers in purple -->
+        <circle class="path__team" cx="470" cy="220" r="120" />
+        <g class="path__theirs">
+          <circle cx="470" cy="160" r="9" /><circle cx="527.1" cy="201.5" r="9" /><circle cx="505.3" cy="268.5" r="9" />
+          <circle cx="434.7" cy="268.5" r="9" /><circle cx="412.9" cy="201.5" r="9" />
+        </g>
+        <text class="path__team-label" x="470" y="225">Your team</text>
+
+        <!-- 3: our engineers, travelling into your team -->
+        <circle class="path__eng" r="9" cx="120" cy="220" />
+        <circle class="path__eng" r="9" cx="120" cy="220" />
+        <circle class="path__eng" r="9" cx="120" cy="220" />
+
+        <!-- 4: years together, one ring per long partnership -->
+        <g class="path__years" transform="rotate(-90 470 220)">
+          <circle cx="470" cy="220" r="136" pathLength="1" />
+          <circle cx="470" cy="220" r="148" pathLength="1" />
+          <circle cx="470" cy="220" r="160" pathLength="1" />
+        </g>
+        <g class="path__legend">
+          <line x1="330" y1="424" x2="346" y2="424" /><text x="354" y="428">Iskratel 5+ yrs</text>
+          <line x1="456" y1="424" x2="472" y2="424" /><text x="480" y="428">Kontron 3+</text>
+          <line x1="560" y1="424" x2="576" y2="424" /><text x="584" y="428">Crealogix 1.5</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>

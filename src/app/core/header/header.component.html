@@ -1,56 +1,37 @@
-<nav class="navbar" [class.scrolled]="isScrolled">
-  <div class="brand">
-    <a routerLink="/home" class="logo-link">
-      <div class="logo">
-        <img src="assets/resolvr-logo.webp" alt="ResolVR Logo" />
-      </div>
-      <span class="brand-text">resolvr</span>
+<header class="nav" [class.scrolled]="isScrolled">
+  <div class="container nav__bar">
+    <a routerLink="/home" class="nav__brand" aria-label="ResolVR home">
+      <img src="assets/resolvr-logo.webp" alt="" width="32" height="32" />
+      <span>resol<span class="vr">vr</span></span>
     </a>
-  </div>
 
-  <!-- Burger Menu for Mobile -->
-  <div class="burger" [class.active]="menuOpen" (click)="toggleMenu()">
-    <div></div>
-    <div></div>
-    <div></div>
-  </div>
+    <button type="button" class="nav__toggle" [attr.aria-expanded]="menuOpen" aria-controls="site-menu" (click)="toggleMenu()">
+      <span class="visually-hidden">{{ menuOpen ? 'Close menu' : 'Open menu' }}</span>
+      <i class="fas" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen" aria-hidden="true"></i>
+    </button>
 
-  <!-- Navigation Links -->
-  <div class="menu-container" [class.active]="menuOpen">
-    <ul class="nav-links">
-      <li>
-        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      </li>
-      <li>
-        <a routerLink="/about" routerLinkActive="active">About</a>
-      </li>
-      <li class="dropdown" [class.open]="dropdownOpen">
-        <a href="#" class="dropdown-toggle nav-item" routerLink="/services"
-          routerLinkActive="active" (click)="toggleDropdown($event)">Services</a>
-        <ul class="dropdown-menu" [class.show]="dropdownOpen">
-          <li>
-            <a routerLink="/services/product-development" routerLinkActive="active">Product Development</a>
-          </li>
-          <li>
-            <a routerLink="/services/team-augmentation" routerLinkActive="active">Team Augmentation</a>
-          </li>
-          <li>
-            <a routerLink="/services/product-improvement" routerLinkActive="active">Product Improvement</a>
-          </li>
-          <li>
-            <a routerLink="/services/smart-iot-solutions" routerLinkActive="active">Smart IoT Solutions</a>
-          </li>
-        </ul>
-      </li>
-      <li>
-        <a routerLink="/our-work" routerLinkActive="active" class="nav-item">Work</a>
-      </li>
-      <li>
-        <a routerLink="/careers" routerLinkActive="active" class="nav-item">Careers</a>
-      </li>
-    </ul>
-    <div class="cta">
-      <a routerLink="/contact-us" class="cta-button" routerLinkActive="active">Let's Connect →</a>
-    </div>
+    <nav id="site-menu" class="nav__menu" [class.open]="menuOpen" aria-label="Main">
+      <ul class="nav__links">
+        <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+        <li class="nav__group" [class.open]="dropdownOpen" (keydown.escape)="closeDropdown()">
+          <a routerLink="/services" routerLinkActive="active">Services</a>
+          <button type="button" class="nav__caret" [attr.aria-expanded]="dropdownOpen" aria-controls="services-menu" (click)="toggleDropdown()">
+            <span class="visually-hidden">Show service pages</span>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul id="services-menu" class="nav__sub">
+            <li><a routerLink="/services/ai-solutions" routerLinkActive="active">AI solutions</a></li>
+            <li><a routerLink="/services/product-development" routerLinkActive="active">Product development</a></li>
+            <li><a routerLink="/services/team-augmentation" routerLinkActive="active">Team augmentation</a></li>
+            <li><a routerLink="/services/product-improvement" routerLinkActive="active">Product improvement</a></li>
+            <li><a routerLink="/services/smart-iot-solutions" routerLinkActive="active">Smart IoT solutions</a></li>
+          </ul>
+        </li>
+        <li><a routerLink="/our-work" routerLinkActive="active">Work</a></li>
+        <li><a routerLink="/careers" routerLinkActive="active">Careers</a></li>
+      </ul>
+      <a routerLink="/contact-us" class="btn nav__cta">Start a project</a>
+    </nav>
   </div>
-</nav>
+</header>

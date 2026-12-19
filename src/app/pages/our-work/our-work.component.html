@@ -1,33 +1,41 @@
-<section id="our-work" class="our-work-section">
-    <!-- Header -->
-    <div class="our-work-header">
-        <h1>Our Work</h1>
-        <p>Explore some of our client partnerships and transformative projects we're proud of.</p>
+<header class="page-hero">
+  <div class="container">
+    <h1>Our work.<br><span class="quiet">Measured by the people who use it.</span></h1>
+  </div>
+</header>
+
+<section class="section work" aria-labelledby="work-list">
+  <div class="container">
+    <h2 id="work-list" class="visually-hidden">Case studies</h2>
+    <div class="filter" role="group" aria-label="Filter case studies">
+      @for (f of filters; track f.id) {
+        <button type="button" class="filter__tab" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">{{ f.label }}</button>
+      }
+      <p class="filter__count" aria-live="polite">{{ cases().length }} of {{ total }}</p>
     </div>
 
-    <!-- Work Grid -->
-    <div class="our-work-content">
-        <div *ngFor="let project of projects" class="work-card" (click)="navigateToProject(project.route)">
-
-            <!-- Work Card Header (Logo + Shiny Line) -->
-            <div class="work-card-header">              
-                <!-- Client Logo -->
-                <div class="client-logo-container">
-                    <img [src]="project.logo" [alt]="project.name + ' Logo'" class="client-logo" style="max-width: 100%; object-fit: contain;" />
-                </div>
-                <div class="shiny-line"></div>
+    <ul class="work__grid" [attr.data-lead]="leadSpan()">
+      @for (c of cases(); track c.slug; let first = $first) {
+        <li [class.work__lead]="first">
+          <a class="work-card" [routerLink]="['/our-work', c.slug]">
+            <div class="work-card__cover" [class.work-card__cover--type]="c.coverKind === 'type'">
+              @if (c.coverKind === 'type') {
+                <app-type-cover [study]="c" [decorative]="true"></app-type-cover>
+              } @else {
+                <img src="{{ c.cover }}" [alt]="c.coverAlt ?? ''" width="640" height="480" decoding="async" [attr.loading]="first ? 'eager' : 'lazy'">
+              }
             </div>
-
-            <!-- App Dashboard Image -->
-            <div class="work-image-container">
-                <img [src]="project.image" [alt]="project.name + ' Dashboard'" class="work-image" style="object-fit: contain; max-width: 85%; max-height: 100%;" />
+            <div class="work-card__text">
+              <h3>{{ c.cardClient ?? c.client }}</h3>
+              <p class="work-card__title">{{ c.title | sentence }}</p>
+              <p class="work-card__meta">
+                <span>{{ c.industry | sentence }}</span>
+                @if (aiLabel(c); as label) { <span class="work-card__ai">{{ label }}</span> }
+              </p>
             </div>
-
-            <!-- Project Info -->
-            <div class="work-card-info">
-                <h2>{{ project.name }}</h2>
-                <p>{{ project.client }}</p>
-            </div>
-        </div>
-    </div>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
 </section>

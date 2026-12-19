@@ -1,0 +1,77 @@
+/* How it runs: a pinned stage; the scroll plays the engagement, one step of copy at a time */
+:host { display: block; }
+.path { position: relative; height: 320svh; }
+.path__pin { position: sticky; top: 0; display: grid; align-items: center; height: 100svh; padding-top: 72px; overflow: clip; }
+.path__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+
+.path__copy { display: grid; gap: var(--space-xl); align-content: center; }
+.path__head { font-size: var(--text-section); line-height: 1.1; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+
+/* where you are: 1 / 4 and four bars that fill with the scroll */
+.path__progress { display: flex; align-items: center; gap: var(--space-md); }
+.path__count { font: 600 var(--text-sm)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-muted); white-space: nowrap; }
+.path__count b { color: var(--color-ink); }
+.path__bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2xs); flex: 1; max-width: 16rem; }
+.path__bar { display: block; height: 2px; background: var(--color-rule); overflow: hidden; }
+.path__bar > i { display: block; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+
+/* the steps stack in one place; only the active one shows (all four stay in the page for readers) */
+.path__steps { display: grid; }
+.path__step { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.path__step.is-active { opacity: 1; transform: none; }
+.path__step h3 { font: 600 var(--text-2xl)/1.2 var(--font-display); letter-spacing: -0.015em; color: var(--color-ink); }
+.path__step p { margin-top: var(--space-sm); max-width: 40ch; font-size: var(--text-lead, var(--text-lg)); line-height: 1.5; color: var(--color-ink-2); }
+.path__step:last-child h3 { color: var(--color-purple); }
+
+/* The scene */
+.path__svg { display: block; width: 100%; height: auto; max-height: calc(100svh - 150px); overflow: visible; }
+.path__svg text { font-family: var(--font-display); }
+.path__ghost { fill: none; stroke: var(--color-rule); stroke-width: 1.5; stroke-dasharray: 3 7; }
+.path__msg { fill: var(--color-purple); opacity: 0; filter: drop-shadow(0 0 6px var(--color-purple)); }
+.path__link { stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.path__nda { opacity: 0; transform-box: view-box; }
+.path__nda rect { fill: var(--color-paper-2); stroke: var(--color-accent); stroke-width: 1.5; }
+.path__nda line { stroke: var(--color-ink-2); stroke-width: 1.5; stroke-linecap: round; }
+.path__nda text { font-size: 12px; font-weight: 600; text-anchor: middle; fill: var(--color-ink-2); }
+
+.path__hub rect { fill: var(--color-paper-2); stroke: var(--color-rule); stroke-width: 1.5; transition: stroke var(--dur-long) var(--ease-out); }
+.path__hub text { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--color-ink-2); }
+.path__hub.is-on rect { stroke: var(--color-accent); stroke-width: 2; }
+
+.path__team { fill: none; stroke: var(--color-rule); stroke-width: 1.5; stroke-dasharray: 4 6; transition: stroke var(--dur-long) var(--ease-out); }
+.path__team.is-on { stroke: var(--color-purple); stroke-dasharray: none; }
+.path__theirs circle { fill: var(--color-purple); opacity: 0.85; }
+.path__team-label { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--color-purple); }
+.path__eng { fill: var(--color-accent); opacity: 0; }
+
+.path__years circle { fill: none; stroke: var(--color-purple); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 1; }
+.path__years circle:nth-child(2) { opacity: 0.7; }
+.path__years circle:nth-child(3) { opacity: 0.45; }
+.path__legend { opacity: 0; }
+.path__legend text { font-size: 12px; fill: var(--color-ink-2); }
+.path__legend line { stroke: var(--color-purple); stroke-width: 3; stroke-linecap: round; }
+.path__legend line:nth-of-type(2) { opacity: 0.7; }
+.path__legend line:nth-of-type(3) { opacity: 0.45; }
+
+/* Phones and small tablets: the scene on top, the step underneath, still pinned */
+@media (max-width: 60rem) {
+  .path { height: 300svh; }
+  .path__pin { padding-top: 64px; align-items: center; }
+  .path__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding-top: var(--space-lg); }
+  .path__copy { display: contents; }
+  .path__head { order: 1; font-size: var(--text-2xl); }
+  .path__svg { order: 2; max-height: 40svh; }
+  .path__progress { order: 3; }
+  .path__steps { order: 4; }
+  .path__step h3 { font-size: var(--text-xl); }
+  .path__step p { font-size: var(--text-md); }
+  /* the scene shrinks to the phone's width: its labels grow to stay readable; the step names the years */
+  .path__hub text { font-size: 24px; }
+  .path__team-label { font-size: 19px; }
+  .path__nda text { font-size: 18px; }
+  .path__legend { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path__step, .path__hub rect, .path__team { transition: none; }
+}

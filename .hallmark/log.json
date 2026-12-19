@@ -1,0 +1,39 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Proof First",
+  "theme": "brand",
+  "axes": "light/grotesk-heavy/chromatic-teal",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "product screens from case studies, client logos",
+  "photos": [],
+  "entry": "/home",
+  "fingerprint": "onest-teal-navy-proof-panel",
+  "sections": [
+   "Stage hero with client results",
+   "Logo wall",
+   "Bento work",
+   "AI split",
+   "Testimonials rows on night band",
+   "Steps + figures",
+   "Service rows + tech tags",
+   "Footer close + mast"
+  ],
+  "signature": "the client roll: real numbers from named clients in the hero",
+  "waived": [
+   "20",
+   "34",
+   "26a",
+   "27",
+   "62",
+   "76",
+   "19"
+  ],
+  "prompt": "Offshore software company site: product builds, team augmentation, IoT and AI, with trust and AI stories",
+  "date": "2026-11-01"
+ }
+]

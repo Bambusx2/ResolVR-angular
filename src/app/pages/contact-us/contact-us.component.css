@@ -1,378 +1,57 @@
-/* Contact Us Container */
-.contact-us-container {
-  background: linear-gradient(135deg, #0d1b34, #1c3253);
-  color: white;
-  padding: 120px 40px;
-  position: relative;
-  overflow: hidden;
-  font-family: 'Poppins', sans-serif;
+.contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.contact__head { display: grid; gap: var(--space-lg); }
+.contact__facts { display: grid; gap: var(--space-lg); margin: var(--space-lg) 0 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.contact__facts dt { font-size: var(--text-sm); color: var(--color-muted); }
+.contact__facts dd { margin: var(--space-2xs) 0 0; }
+.contact__facts address { font-style: normal; color: var(--color-ink-2); }
+
+.contact__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.field { display: grid; gap: var(--space-xs); align-content: start; }
+.field--wide { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: var(--text-sm); }
+.field input, .field select, .field textarea { width: 100%; min-height: 52px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); outline: 2px solid transparent; outline-offset: 1px; transition: border-color var(--dur-short) var(--ease-out); }
+.field textarea { min-height: 9rem; resize: vertical; }
+/* the service picker matches the text fields: same height and border, a drawn chevron instead of the native arrow */
+.select { position: relative; display: block; }
+.select select { appearance: none; -webkit-appearance: none; padding-right: 3rem; cursor: pointer; }
+.select select:invalid, .select select option[value=""] { color: var(--color-muted); }
+.select select option { color: var(--color-ink); background: var(--color-paper); }
+.select::after { content: ""; position: absolute; top: 50%; right: 1.25rem; width: 8px; height: 8px; border-right: 2px solid var(--color-ink-2); border-bottom: 2px solid var(--color-ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.field input::placeholder, .field textarea::placeholder { color: var(--color-muted); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--color-ink-2); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); border-color: var(--color-focus); }
+.field [aria-invalid="true"] { border-color: var(--color-error); }
+.field__error { font-size: var(--text-sm); color: var(--color-error); }
+
+.contact__submit { display: grid; gap: var(--space-md); justify-items: start; }
+.contact__status:empty { display: none; }
+
+/* Send is always the solid primary button. While the form is incomplete it is aria-disabled:
+   the same teal fill, only slightly lowered, and the hint below says what is missing */
+.btn.contact__send[aria-disabled="true"] { opacity: 0.75; cursor: not-allowed; }
+.btn.contact__send[aria-disabled="true"]:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.btn.contact__send[aria-disabled="true"]:active { transform: none; }
+.btn.contact__send:disabled { opacity: 1; }
+.contact__hint { margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-sm); color: var(--color-muted); }
+.contact__next { padding-top: var(--space-md); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 52ch; }
+.contact__next-head { margin: 0 0 var(--space-xs); font: 700 var(--text-md)/1.4 var(--font-body); color: var(--color-ink); }
+.contact__next ol { margin: 0; padding-left: 1.25em; display: grid; gap: var(--space-2xs); list-style: decimal; }
+.contact__next li { padding-left: 0.25em; }
+.contact__next li::marker { color: var(--color-muted); font-weight: 700; }
+.contact__ok { color: var(--color-success); font-weight: 600; }
+.contact__fail { color: var(--color-error); }
+
+@media (max-width: 60rem) {
+  /* the form comes straight after the headline; email and addresses follow it */
+  .contact__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .contact__head { display: contents; }
+  .contact__form { order: 1; margin-top: var(--space-sm); }
+  .contact__facts { order: 2; margin-top: var(--space-lg); }
+}
+@media (max-width: 40rem) {
+  .contact__form { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
 }
 
-/* Contact Header */
-.contact-us-header {
-  max-width: 800px;
-  margin: 0 auto 60px;
-  text-align: center;
-}
-
-.contact-us-header h1 {
-  font-size: 4rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #11c4b9, #00ffcc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
-  position: relative;
-  display: inline-block;
-}
-
-.contact-us-header p {
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.8;
-  margin: 0 auto;
-}
-
-.contact-us-header strong {
-  color: #11c4b9;
-  font-weight: 600;
-}
-
-.rocket {
-  display: inline-block;
-  margin-left: 8px;
-  color: #11c4b9;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.rocket:hover {
-  transform: translateY(-8px) rotate(-45deg);
-  color: #00ffcc;
-}
-
-/* Contact Form Container */
-.contact-form-container {
-  background: rgba(13, 27, 52, 0.4);
-  padding: 50px;
-  border-radius: 20px;
-  max-width: 800px;
-  margin: 0 auto;
-  border: 1px solid rgba(17, 196, 185, 0.1);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-  position: relative;
-}
-
-.contact-form-container::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  right: -1px;
-  bottom: -1px;
-  background: linear-gradient(135deg, #11c4b9, #00ffcc);
-  border-radius: 21px;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.contact-form-container:hover {
-  background: rgba(13, 27, 52, 0.6);
-  border-color: rgba(17, 196, 185, 0.2);
-  box-shadow: 0 15px 40px rgba(17, 196, 185, 0.15);
-  transform: translateY(-5px);
-}
-
-.contact-form-container:hover::before {
-  opacity: 0.1;
-}
-
-/* Form Layout */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.form-row {
-  display: flex;
-  gap: 30px;
-}
-
-.form-group {
-  flex: 1;
-  position: relative;
-}
-
-/* Input Styles */
-.form-group label {
-  display: block;
-  font-size: 1rem;
-  margin-bottom: 10px;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-form input,
-form select,
-form textarea {
-  width: 100%;
-  padding: 15px 20px;
-  border: 2px solid rgba(17, 196, 185, 0.1);
-  border-radius: 12px;
-  background: rgba(13, 27, 52, 0.4);
-  color: white;
-  font-size: 1rem;
-  transition: all 0.3s ease, transform 0.2s ease;
-}
-
-form input:hover,
-form select:hover,
-form textarea:hover {
-  border-color: rgba(17, 196, 185, 0.3);
-  background: rgba(13, 27, 52, 0.5);
-}
-
-form input:focus,
-form select:focus,
-form textarea:focus {
-  outline: none;
-  border-color: #11c4b9;
-  background: rgba(13, 27, 52, 0.6);
-  box-shadow: 0 0 0 4px rgba(17, 196, 185, 0.1);
-  transform: scale(1.01);
-}
-
-/* Placeholder Styling */
-form input::placeholder,
-form textarea::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-/* Select Styling */
-form select {
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg fill='rgb(17, 196, 185)' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 20px center;
-  background-size: 20px;
-  padding-right: 50px;
-}
-
-form select option {
-  background: #0d1b34;
-  color: white;
-  padding: 15px;
-}
-
-/* Textarea Specific Styles */
-form textarea {
-  resize: vertical;
-  min-height: 150px;
-  line-height: 1.6;
-  font-family: 'Poppins', sans-serif;
-  text-decoration: none;
-  -webkit-text-decoration: none;
-  -moz-text-decoration: none;
-}
-
-form textarea:focus {
-  text-decoration: none;
-  -webkit-text-decoration: none;
-  -moz-text-decoration: none;
-}
-
-/* Remove any browser default styling */
-form textarea::-moz-selection {
-  background: rgba(17, 196, 185, 0.2);
-  color: white;
-}
-
-form textarea::selection {
-  background: rgba(17, 196, 185, 0.2);
-  color: white;
-}
-
-/* Ensure spellcheck styling doesn't interfere */
-form textarea[spellcheck="true"] {
-  text-decoration: none !important;
-}
-
-/* CTA styles */
-.cta-wrapper {
-  margin-top: 60px;
-  text-align: center;
-}
-
-.cta-text {
-  font-size: 1.4rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 30px;
-}
-
-.cta-button {
-  display: inline-block;
-  padding: 16px 42px;
-  background: linear-gradient(135deg, #11c4b9, #00ffcc);
-  color: #0d1b34;
-  border-radius: 30px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 8px 20px rgba(17, 196, 185, 0.2);
-}
-
-.cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(17, 196, 185, 0.3);
-  background: linear-gradient(135deg, #00ffcc, #11c4b9);
-}
-
-.cta-button:active {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 15px rgba(17, 196, 185, 0.2);
-}
-
-.cta-button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  transform: none;
-  background: linear-gradient(135deg, #11c4b9, #11c4b9);
-}
-
-/* Error States */
-.error-text {
-  color: #ff4d4d;
-  font-size: 0.85rem;
-  margin-top: 8px;
-  opacity: 0;
-  transition: all 0.3s ease;
-  position: absolute;
-}
-
-.error-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-input.ng-invalid.ng-touched,
-select.ng-invalid.ng-touched,
-textarea.ng-invalid.ng-touched {
-  border-color: #ff4d4d;
-  box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.1);
-}
-
-/* Success Message */
-.success-message {
-  text-align: center;
-  color: #11c4b9;
-  font-size: 1.1rem;
-  margin-top: 20px;
-  padding: 20px;
-  border-radius: 12px;
-  background: rgba(17, 196, 185, 0.1);
-  border: 1px solid rgba(17, 196, 185, 0.2);
-  animation: fadeInUp 0.5s ease;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Loading State */
-.form-loading {
-  position: relative;
-  pointer-events: none;
-}
-
-.form-loading::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(13, 27, 52, 0.5);
-  backdrop-filter: blur(4px);
-  border-radius: 12px;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .contact-us-container {
-    padding: 80px 20px;
-  }
-
-  .contact-us-header h1 {
-    font-size: 3rem;
-  }
-
-  .contact-form-container {
-    padding: 30px;
-  }
-
-  .form-row {
-    flex-direction: column;
-    gap: 20px;
-  }
-}
-
-/* Print Styles */
-@media print {
-  .contact-us-container {
-    background: none !important;
-    color: black !important;
-    padding: 20px;
-  }
-
-  .contact-form-container {
-    box-shadow: none;
-    border: 1px solid #ccc;
-  }
-
-  .cta-button {
-    display: none;
-  }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .rocket,
-  .cta-button,
-  .contact-form-container,
-  input,
-  select,
-  textarea {
-    transition: none;
-  }
-
-  .rocket:hover,
-  .cta-button:hover,
-  .contact-form-container:hover {
-    transform: none;
-  }
-}
-
-/* Focus Accessibility */
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-.cta-button:focus-visible {
-  outline: 3px solid #11c4b9;
-  outline-offset: 2px;
-}
+/* Two-tone hero sized for its column */
+.contact__head h1 { max-width: none; font-size: var(--text-display-s); line-height: 1.05; text-wrap: balance; }
+.contact__head .lead { margin-top: 0; max-width: 40ch; }

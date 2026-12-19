@@ -1,0 +1,155 @@
+@if (study(); as c) {
+<article>
+  <header class="page-hero">
+    <div class="container case-hero" [class.case-hero--split]="c.metrics.length">
+      <div class="case-hero__main">
+      <img class="case-hero__logo" src="{{ c.logo }}" [alt]="c.client + ' logo'" [attr.width]="c.logoWidth" [attr.height]="c.logoHeight" decoding="async">
+      <h1>{{ c.heroName ?? c.client }}.<br><span class="quiet">{{ c.title | sentence }}.</span></h1>
+      <p class="lead case-hero__lead">{{ c.summary }}</p>
+      @if (aiLabel(c); as label) {
+        <p class="case-hero__ai"><span>{{ label }}</span></p>
+      }
+      <dl class="facts">
+        @for (f of heroFacts(c); track f.label) {
+          <div>
+            <dt>{{ f.label }}</dt>
+            <dd>{{ f.value | sentence }}</dd>
+          </div>
+        }
+      </dl>
+      </div>
+      @if (c.metrics.length) {
+        <aside class="case-hero__results" [attr.aria-label]="c.client + ', the result'">
+          <ul class="metrics">
+            @for (m of c.metrics; track m.label) {
+              <li [style.--n]="$index">
+                <b data-count>{{ m.value }}</b>
+                <span>{{ m.label | sentence }}</span>
+                @if (percent(m.value); as v) { <i class="metric-bar" aria-hidden="true" [style.--v]="v"><i></i></i> }
+              </li>
+            }
+          </ul>
+        </aside>
+      }
+    </div>
+  </header>
+
+  @if (leadQuote(c)) {
+    <section class="case-section results" aria-labelledby="case-numbers">
+      <div class="container">
+        <h2 id="case-numbers" class="visually-hidden">{{ c.client }}, in their words</h2>
+        @if (leadQuote(c); as q) {
+          <blockquote class="case-quote case-quote--lead">
+            <p>{{ q.text }}</p>
+            <footer>
+              <cite class="case-quote__name">{{ q.name }}</cite>
+              <span class="case-quote__role">{{ q.role }}</span>
+            </footer>
+          </blockquote>
+        }
+      </div>
+    </section>
+  }
+
+  @if (c.gallery?.length) {
+    <section class="showcase" aria-label="Screens">
+      <div class="container">
+        <figure>
+          <div class="panel showcase__panel" [class.showcase__panel--phones]="c.gallery!.length > 1" [style.--n]="c.gallery!.length">
+            @for (img of c.gallery; track img.src; let first = $first) {
+              <img src="{{ img.src }}" [alt]="img.alt" [attr.width]="img.width" [attr.height]="img.height"
+                   [attr.loading]="first ? 'eager' : 'lazy'" [attr.fetchpriority]="first ? 'high' : null" decoding="async">
+            }
+          </div>
+        </figure>
+      </div>
+    </section>
+  }
+
+  <section class="case-section" aria-labelledby="case-story">
+    <div class="container">
+      <div class="case-head">
+        <h2 id="case-story">{{ c.storyTitle ?? 'What we did' }}.<br><span class="quiet">{{ c.storyLead ?? ('For ' + c.client) }}.</span></h2>
+      </div>
+      <ul class="rows story">
+        @for (s of c.sections; track s.title) {
+          <li>
+            <h3>{{ s.title | sentence }}</h3>
+            <div class="prose">
+              @for (p of paragraphs(s.body); track $index) { <p>{{ p }}</p> }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  @if (c.features.length) {
+    <section class="case-section" aria-labelledby="case-features">
+      <div class="container split">
+        <h2 id="case-features" class="split__title">{{ c.featuresTitle ?? 'What it does' }}.<br><span class="quiet">{{ c.industry | sentence }}.</span></h2>
+        <ul class="feature-list">
+          @for (f of c.features; track f.title) {
+            <li>
+              <h3>{{ f.title | sentence }}</h3>
+              <p>{{ f.description }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  @if (c.images.length) {
+    <section class="case-section" aria-labelledby="case-screens">
+      <div class="container">
+        <div class="case-head">
+          <h2 id="case-screens">{{ (c.screensTitle ?? 'Screens') | sentence }}.</h2>
+        </div>
+        <ul class="screens">
+          @for (img of c.images; track img.src) {
+            <li>
+              <figure>
+                <div class="panel screens__panel" [class.screens__panel--portrait]="isPortrait(img)">
+                  <img src="{{ img.src }}" [alt]="img.alt" [attr.width]="img.width" [attr.height]="img.height" loading="lazy" decoding="async">
+                </div>
+                <figcaption>
+                  @if (img.caption) { <h3>{{ img.caption | sentence }}</h3> }
+                  @if (img.description) { <p>{{ img.description }}</p> }
+                </figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+        @if (c.mockupNote) {
+          <p class="note">{{ c.mockupNote }}</p>
+        }
+      </div>
+    </section>
+  }
+
+  @if (otherQuotes(c); as rest) {
+    @if (rest.length) {
+      <section class="case-section quotes-band" aria-labelledby="case-quotes">
+        <div class="container">
+          <h2 id="case-quotes" class="quotes-band__title">{{ (c.quotesTitle ?? 'What the client says') | sentence }}.</h2>
+          <div class="quotes" [class.quotes--two]="rest.length > 1">
+            @for (q of rest; track q.name) {
+              <blockquote class="case-quote">
+                <p>{{ q.text }}</p>
+                <footer>
+                  <cite class="case-quote__name">{{ q.name }}</cite>
+                  <span class="case-quote__role">{{ q.role }}</span>
+                </footer>
+              </blockquote>
+            }
+          </div>
+        </div>
+      </section>
+    }
+  }
+
+  <app-project-cards [currentProjectRoute]="c.slug"></app-project-cards>
+
+</article>
+}

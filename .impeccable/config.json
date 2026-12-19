@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/pages/home/home.component.html"
+        ],
+        "createdAt": "2026-11-01T14:06:18.571Z",
+        "reason": "model: Angular property bindings [src]=\"...\" read as missing src; images resolve at runtime from data"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/shared/testimonials/testimonials/testimonials.component.html"
+        ],
+        "createdAt": "2026-11-01T14:06:58.489Z",
+        "reason": "model: Angular [src] bindings resolve from component data"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/core/footer/footer.component.css"
+        ],
+        "createdAt": "2026-11-01T21:04:19.657Z",
+        "reason": "teal top edge on a square sheet (border-radius: 0); the detector reads the radius token, not the override"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/pages/about/about.component.css"
+        ],
+        "createdAt": "2026-11-01T21:04:19.895Z",
+        "reason": "teal top edge on a square sheet (border-radius: 0); the detector reads the radius token, not the override"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/pages/home/home.component.css"
+        ],
+        "createdAt": "2026-11-01T21:04:20.134Z",
+        "reason": "teal top edge on a square sheet (border-radius: 0); the detector reads the radius token, not the override"
+      }
+    ]
+  }
+}
