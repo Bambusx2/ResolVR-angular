@@ -1,6 +1,6 @@
 import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { Router, NavigationEnd, NavigationStart, ActivatedRoute } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
@@ -32,7 +32,17 @@ export class AppComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     // The router restores scroll position and follows #fragments (app.config.ts).
+    // Phones can keep a fling going, or restore the old offset themselves, after the router scrolls up.
+    // A link or menu tap always lands on the top of the new page; back and forward keep their place.
+    let trigger = 'imperative';
+    if (isPlatformBrowser(this.platformId) && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
     this.router.events.subscribe(e => {
+      if (e instanceof NavigationStart) trigger = e.navigationTrigger ?? 'imperative';
+      if (e instanceof NavigationEnd && trigger !== 'popstate' && !e.urlAfterRedirects.includes('#') && isPlatformBrowser(this.platformId)) {
+        const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+        top();
+        requestAnimationFrame(() => { top(); setTimeout(top, 60); });
+      }
       if (e instanceof NavigationEnd) {
         const path = e.urlAfterRedirects.split(/[?#]/)[0];
         this.isHome = path === '/' || path === '/home';
