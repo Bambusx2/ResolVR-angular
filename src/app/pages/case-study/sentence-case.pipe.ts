@@ -5,7 +5,7 @@ import { CASE_STUDIES } from '../../data/case-studies';
 const PROPER = [
   ...CASE_STUDIES.map((c) => c.client),
   ...CASE_STUDIES.map((c) => c.heroName ?? ''),
-  'ResolVR', 'Professor Gorgieva', 'Gorgieva', 'Skopje', 'Macedonia', 'Štip', 'Australia',
+  'ResolVR', 'Professor Gorgieva', 'Gorgieva', 'Skopje', 'Macedonian', 'Macedonia', 'English', 'Štip', 'Australia',
   'Angular', 'Java', 'Spring Boot'
 ].filter(Boolean).sort((a, b) => b.length - a.length);
 

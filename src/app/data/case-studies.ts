@@ -359,6 +359,44 @@ export const CASE_STUDIES: CaseStudy[] = [
     seoDescription: 'A custom fitness tracking app for CityGym: workout tracking, goal setting, leaderboards and community features for 1000+ active members.'
   },
   {
+    slug: 'tote',
+    client: 'Tote',
+    heroName: 'toteiv.art',
+    title: 'Artist Portfolio Website',
+    summary: "toteiv.art, the portfolio of contemporary painter Tote: his acrylic works in English and Macedonian, designed, built and maintained by ResolVR.",
+    industry: 'Art',
+    kind: 'product',
+    ai: false,
+    logo: 'assets/logos/tote.webp',
+    logoWidth: 974,
+    logoHeight: 418,
+    cover: 'assets/projects/tote/works.webp',
+    coverAlt: 'The Works page of toteiv.art, a grid of framed acrylic paintings',
+    cardTitle: 'toteiv.art',
+    facts: [
+      { label: 'Industry', value: 'Art' },
+      { label: 'Solution', value: 'Portfolio website' },
+      { label: 'What we do', value: 'Design, build and ongoing maintenance' },
+      { label: 'Languages', value: 'English and Macedonian' }
+    ],
+    sections: [
+      { title: 'What they had', body: "A painter with a growing body of acrylic work, exploring nature, emotion and the human experience, and no place to show all of it." },
+      { title: 'What we built', body: "toteiv.art: a quiet gallery where the paintings lead. Every work with its title, year and medium and a full-size view, an about page for the artist, and the whole site in English and Macedonian." },
+      { title: 'Where it stands', body: "Live at toteiv.art. We keep maintaining it, and add new paintings as they are finished." }
+    ],
+    metrics: [],
+    features: [],
+    stack: ['Angular', 'TypeScript'],
+    images: [
+      { src: 'assets/projects/tote/works.webp', alt: 'The Works page of toteiv.art, a grid of framed acrylic paintings', caption: 'The works', description: 'Every painting with its title, year and medium', width: 1280, height: 960 }
+    ],
+    screensTitle: 'The site',
+    storyLead: 'With Tote',
+    quotes: [],
+    seoTitle: 'Tote: an artist portfolio website | ResolVR',
+    seoDescription: 'toteiv.art, the portfolio of contemporary painter Tote: acrylic works in English and Macedonian, designed, built and maintained by ResolVR.'
+  },
+  {
     slug: 'iskratel',
     client: 'Iskratel',
     title: 'Team Augmentation & Development',

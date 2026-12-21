@@ -118,7 +118,7 @@ export class HomeComponent implements OnInit {
 
   /** Client marks for the hero network, inked white. City Gym sits on a solid navy square and the piano school on a dark badge; both have that background removed first. */
   get networkLogos(): NetworkLogo[] {
-    const knock: Record<string, NetworkLogo['knockout']> = { 'City Gym': 'corner', 'BIG Piano School': 'dark', 'Gichev Trejd': 'light', 'Enbravia': 'light' };
+    const knock: Record<string, NetworkLogo['knockout']> = { 'City Gym': 'corner', 'BIG Piano School': 'dark', 'Gichev Trejd': 'light', 'Enbravia': 'light', 'Tote': 'light' };
     return this.partners.map(p => ({ src: p.logo, name: p.name, knockout: knock[p.name] }));
   }
   get clientNames(): string { return this.partners.map(p => p.name).join(', '); }
@@ -158,6 +158,12 @@ export class HomeComponent implements OnInit {
       name: 'Gichev Trejd',
       logo: 'assets/logos/gichevTrejd.webp',
       alt: 'Gichev Trejd - Wholesale and Distribution'
+    },
+    {
+      name: 'Tote',
+      logo: 'assets/logos/tote.webp',
+      alt: 'Tote - Contemporary Artist',
+      website: 'https://www.toteiv.art'
     },
     {
       name: 'Enbravia',
